@@ -56,7 +56,7 @@ When a new rule raises reads, questions, or operations, compare it with the froz
 
 The deterministic evaluator and its unit-test fixtures validate the result envelope; they are not model runs. A model or instruction migration is not verified until real harness records with raw outputs and observed actions have been graded.
 
-For new bounded command-based artifact experiments, use the separate [captured experiment path](../research-craft/references/research-flywheel.md#captured-command-experiments). It records process receipts and invokes a distinct grader; it does not convert self-reported `behavior_pass` or costs into trusted telemetry. Keep this versioned envelope and its frozen cases compatible. `--suite all` means core plus instruction-migration only, not every case packet in the repository; inventory other packets as unrun, artifact-replayed or behavior-graded with evidence links. Captured artifact checks and independently graded agent behavior remain different evidence scopes.
+For new bounded command-based artifact experiments, use the separate [captured experiment path](../research/references/research-flywheel.md#captured-command-experiments). It records process receipts and invokes a distinct grader; it does not convert self-reported `behavior_pass` or costs into trusted telemetry. Keep this versioned envelope and its frozen cases compatible. `--suite all` means core plus instruction-migration only, not every case packet in the repository; inventory other packets as unrun, artifact-replayed or behavior-graded with evidence links. Captured artifact checks and independently graded agent behavior remain different evidence scopes.
 
 ## Judgment Quality Development Packet
 
@@ -90,7 +90,7 @@ The deterministic evaluator does not load this packet or accept its case-set ver
 
 `research-decision-cases.jsonl` freezes eleven visible development cases for completion versus score, permitted residuals, history-sensitive decisions, irrelevant wording, legitimate boundaries, layer attribution and reliable experiment cost. Execute paired cases in isolated contexts with the same model/harness settings; keep each pair together in data splits. Judge individual correctness and the declared pair relation, preserving actual inputs, history, decisions and costs. Give executors only prompts and required source material, not criteria or sibling outputs.
 
-This packet is not loaded by `evaluate_behavior_cases.py` and remains behavior-unrun until real forward records are independently graded. The separate [v3 command pilot](../research-craft/evals/flywheel/decision-checks.md) exercises deterministic reference/mutant rules and independent grading of captured artifacts. Passing that pilot validates these checks, not the behavior of an Agent reading the new instructions or an RL training result. Preserve the frozen core suites and the earlier v2 archive.
+This packet is not loaded by `evaluate_behavior_cases.py` and remains behavior-unrun until real forward records are independently graded. The separate [v3 command pilot](../research/evals/flywheel/decision-checks.md) exercises deterministic reference/mutant rules and independent grading of captured artifacts. Passing that pilot validates these checks, not the behavior of an Agent reading the new instructions or an RL training result. Preserve the frozen core suites and the earlier v2 archive.
 
 ## Research Input Design Development Packet
 

@@ -14,11 +14,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "validate_research", ROOT / "research-craft/scripts/validate_research.py"
+    "validate_research", ROOT / "research/scripts/validate_research.py"
 )
 validator = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(validator)
-FIXTURE = ROOT / "research-craft/evals/report-package"
+FIXTURE = ROOT / "research/evals/report-package"
 
 
 class ResearchPackageTests(unittest.TestCase):

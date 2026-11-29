@@ -8,9 +8,9 @@ Inputs inspected during this check:
 
 | File | SHA-256 |
 |---|---|
-| `research-craft/SKILL.md` | `902a735480176472e4ae7f98f484c436cc352b5e29d587962ccdccd88c267edc` |
-| `research-craft/references/ablation-design.md` | `d45dfaa63912f7e51a373e6506d8f660a83bfad2ba188f3826c2ff7bb28313eb` |
-| `research-craft/examples/ablation/report.md` | `c147892c119ab721d3b0d19657fdba252587ac247e3f426846a3d256d53ef51b` |
+| `research/SKILL.md` | `902a735480176472e4ae7f98f484c436cc352b5e29d587962ccdccd88c267edc` |
+| `research/references/ablation-design.md` | `d45dfaa63912f7e51a373e6506d8f660a83bfad2ba188f3826c2ff7bb28313eb` |
+| `research/examples/ablation/report.md` | `c147892c119ab721d3b0d19657fdba252587ac247e3f426846a3d256d53ef51b` |
 
 ## Source-Based Lean Report
 
@@ -40,9 +40,9 @@ This was a separate execution, not blinded independent grading or an A/B capabil
 
 ## Mechanical Checks
 
-- `python3 .system/skill-creator/scripts/quick_validate.py research-craft`: valid Skill.
+- `python3 .system/skill-creator/scripts/quick_validate.py research`: valid Skill.
 - `python3 -m unittest discover -s tests`: 110 tests passed; no new deterministic tests were added for these documentation changes.
-- `python3 research-craft/scripts/validate_research.py research-craft/evals/report-package`: passed with the two pre-existing synthetic evidence limitations. This checks audit-mode compatibility, not the lean report's truth.
+- `python3 research/scripts/validate_research.py research/evals/report-package`: passed with the two pre-existing synthetic evidence limitations. This checks audit-mode compatibility, not the lean report's truth.
 - Local-link inspection of the entry point, references and examples: 55 links resolved, zero missing targets (excluding code examples and external URLs).
 - `git diff --check`: passed.
 

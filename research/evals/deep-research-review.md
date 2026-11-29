@@ -26,10 +26,10 @@ Unverified: actual parallel-worker execution, readiness scheduling latency, sour
 SHA-256 of the tested instruction surface:
 
 ```text
-4c554780c162494f3ca112f3806e09955f5bd65c799c708c7c2f8ed91f71c150  research-craft/SKILL.md
-b3cfe2d97d99eafa9f62ac350afc0a14d135ba58650fbb51ec9d6c36135af282  research-craft/references/deep-research.md
-162d68a07cb161e0358418c096491299181aa275c852de9fdc655816ce957f2c  research-craft/references/automated-discovery.md
-e9b0739862427a432125f2a9dfd97be26fd5abe34316b8e8f6b810f7b11acb2d  research-craft/agents/openai.yaml
+4c554780c162494f3ca112f3806e09955f5bd65c799c708c7c2f8ed91f71c150  research/SKILL.md
+b3cfe2d97d99eafa9f62ac350afc0a14d135ba58650fbb51ec9d6c36135af282  research/references/deep-research.md
+162d68a07cb161e0358418c096491299181aa275c852de9fdc655816ce957f2c  research/references/automated-discovery.md
+e9b0739862427a432125f2a9dfd97be26fd5abe34316b8e8f6b810f7b11acb2d  research/agents/openai.yaml
 ```
 
-`python3 .system/skill-creator/scripts/quick_validate.py research-craft` passed. `python3 -m unittest discover -s tests` passed 89 tests. These checks establish repository/metadata compatibility, not behavioral learning or real scheduling guarantees.
+`python3 .system/skill-creator/scripts/quick_validate.py research` passed. `python3 -m unittest discover -s tests` passed 89 tests. These checks establish repository/metadata compatibility, not behavioral learning or real scheduling guarantees.

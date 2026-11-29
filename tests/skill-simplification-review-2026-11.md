@@ -14,7 +14,7 @@ not modified.
 - Retire the independent iterate and eli5 entries and their UI metadata.
   Ordinary autonomous work follows project/domain rules; special explanation and
   learning guidance is optional under writing. Preserve evaluation assets.
-- Narrow research-craft to experimental design, ablation, prediction validity,
+- Narrow research to experimental design, ablation, prediction validity,
   instruction/model migration and related specialist methods. Generic research
   no longer inherits its report/memo/package workflow. Existing method paths,
   scripts and historical packages remain available.
@@ -46,7 +46,7 @@ Measured UTF-8 bytes relative to 3ffb4089468f346f7155dcc797229bded90c2099:
 | invest/SKILL.md | 20,936 | 12,432 | 40.6% |
 | invest/references/mode-a-buy-side.md | 21,175 | 9,159 | 56.7% |
 | plan-skill/SKILL.md | 10,924 | 6,716 | 38.5% |
-| research-craft/SKILL.md | 9,075 | 4,813 | 47.0% |
+| research/SKILL.md | 9,075 | 4,813 | 47.0% |
 | writing/SKILL.md | 7,386 | 4,832 | 34.6% |
 | writing/references/revision-checklist.md | 15,958 | 5,222 | 67.3% |
 | Selected files total | 85,454 | 43,174 | 49.5% |

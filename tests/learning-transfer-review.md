@@ -4,7 +4,7 @@
 
 Accept one runtime clarification in [decision's causal reference](../decision/references/causal-analysis.md): compare new evidence with the original prediction, change only supported parameters, relationships or boundaries, and allow no revision when evidence is insufficient. A smaller effect need not invalidate the mechanism; narrowing a new model's domain cannot retroactively rescue the old broad prediction. No new mandatory labels, forms or approval steps.
 
-Keep `research-craft`, `result-analysis` and `plan-skill` runtime instructions unchanged. Their existing rules handled the tested learning and recovery behaviors. Add executable regression evidence instead of duplicating the investment framework across every skill. No changes to `invest`, `writing`, `code-review-craft` or `AGENTS.md`.
+Keep `research`, `result-analysis` and `plan-skill` runtime instructions unchanged. Their existing rules handled the tested learning and recovery behaviors. Add executable regression evidence instead of duplicating the investment framework across every skill. No changes to `invest`, `writing`, `code-review-craft` or `AGENTS.md`.
 
 ## Actual behavioral checks
 

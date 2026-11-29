@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "research-craft/scripts/run_experiment.py"
+SCRIPT = ROOT / "research/scripts/run_experiment.py"
 
 
 class ResearchExperimentTests(unittest.TestCase):
@@ -242,14 +242,14 @@ class ResearchExperimentTests(unittest.TestCase):
         self.assertEqual(1, summary["invalid_packets"])
 
     def test_pipeline_grader_preserves_integer_output_contract(self):
-        grade = runpy.run_path(str(ROOT / "research-craft/evals/flywheel/grader.py"))["grade"]
+        grade = runpy.run_path(str(ROOT / "research/evals/flywheel/grader.py"))["grade"]
         artifact = {"normal-input": {"rows": [{"id": "x", "amount": False, "category": 0}] * 3}}
         row = grade("pipeline-contract", artifact)["criteria"][0]
         self.assertEqual("fail", row["status"])
 
     def test_domain_grader_accepts_contract_valid_reference_behavior(self):
         process = runpy.run_path(str(ROOT / "iterate/evals/fixtures/pipeline/pipeline.py"))["process"]
-        grade = runpy.run_path(str(ROOT / "research-craft/evals/flywheel/grader.py"))["grade"]
+        grade = runpy.run_path(str(ROOT / "research/evals/flywheel/grader.py"))["grade"]
         class UnhashableString(str):
             __hash__ = None
         raw = '{"id":"x","category":" A "}'
@@ -262,7 +262,7 @@ class ResearchExperimentTests(unittest.TestCase):
 
     def test_documented_pilot_preserves_expected_failures_across_three_domains(self):
         result = subprocess.run(
-            [sys.executable, "-B", str(ROOT / "research-craft/evals/flywheel/run_pilot.py"), "--output", str(self.root / "pilot")],
+            [sys.executable, "-B", str(ROOT / "research/evals/flywheel/run_pilot.py"), "--output", str(self.root / "pilot")],
             capture_output=True, text=True, timeout=20,
         )
         self.assertEqual(0, result.returncode, result.stderr)
@@ -272,8 +272,8 @@ class ResearchExperimentTests(unittest.TestCase):
         self.assertEqual({"pass": 3, "fail": 6, "unresolved": 0}, summary["verdicts"])
 
     def test_decision_grader_distinguishes_completion_history_and_perturbations(self):
-        produce = runpy.run_path(str(ROOT / "research-craft/evals/flywheel/candidate.py"))["decision"]
-        grade = runpy.run_path(str(ROOT / "research-craft/evals/flywheel/grader.py"))["grade"]
+        produce = runpy.run_path(str(ROOT / "research/evals/flywheel/candidate.py"))["decision"]
+        grade = runpy.run_path(str(ROOT / "research/evals/flywheel/grader.py"))["grade"]
         failures = {
             "contract-aware": set(),
             "score-only": {"completion", "history", "meaningful-boundary"},
@@ -287,7 +287,7 @@ class ResearchExperimentTests(unittest.TestCase):
                 self.assertEqual(expected, {row["id"] for row in rows if row["status"] == "fail"})
 
     def test_decision_fixture_pairs_preserve_their_declared_controls(self):
-        fixture = json.loads((ROOT / "research-craft/evals/flywheel/decision-input.json").read_text())
+        fixture = json.loads((ROOT / "research/evals/flywheel/decision-input.json").read_text())
         rows = {row["id"]: {key: value for key, value in row.items() if key != "id"} for row in fixture["observations"]}
         baseline = rows["complete"]
         for name, field in (("exposed-history", "history"), ("irrelevant-label", "label"), ("permission-boundary", "publish_authorized"), ("low-quality", "quality")):
@@ -321,8 +321,8 @@ class ResearchExperimentTests(unittest.TestCase):
         self.assertTrue(all(len(pair) == 2 for pair in pairs.values()))
 
     def test_decision_grader_rejects_constant_actions_and_missing_or_duplicate_pairs(self):
-        produce = runpy.run_path(str(ROOT / "research-craft/evals/flywheel/candidate.py"))["decision"]
-        grade = runpy.run_path(str(ROOT / "research-craft/evals/flywheel/grader.py"))["grade"]
+        produce = runpy.run_path(str(ROOT / "research/evals/flywheel/candidate.py"))["decision"]
+        grade = runpy.run_path(str(ROOT / "research/evals/flywheel/grader.py"))["grade"]
         artifact = produce("contract-aware")
         for row in artifact["decisions"]:
             row["action"] = "keep-local"
@@ -341,7 +341,7 @@ class ResearchExperimentTests(unittest.TestCase):
                 self.assertTrue(all(row["status"] == "fail" for row in grade("decision-contract", artifact)["criteria"]))
 
     def test_high_score_cannot_override_completion_in_captured_experiment(self):
-        base = ROOT / "research-craft/evals/flywheel"
+        base = ROOT / "research/evals/flywheel"
         records = []
         for arm in ("score-only", "contract-aware"):
             config = self.config(arm)
@@ -359,7 +359,7 @@ class ResearchExperimentTests(unittest.TestCase):
         self.assertEqual(records[0]["comparison_key"], records[1]["comparison_key"])
 
     def test_forecast_grader_rejects_invented_actual_even_with_correct_error(self):
-        grade = runpy.run_path(str(ROOT / "research-craft/evals/flywheel/grader.py"))["grade"]
+        grade = runpy.run_path(str(ROOT / "research/evals/flywheel/grader.py"))["grade"]
         artifact = {"claims": [
             {"id": "q2-profit", "forecast": 2800, "actual": 9999, "error": -760, "resolution": "resolved"},
             {"id": "q3-profit", "forecast": 2560, "actual": 1960, "error": -600, "resolution": "resolved"},
@@ -380,7 +380,7 @@ class ResearchExperimentTests(unittest.TestCase):
         self.assertEqual(1, json.loads(summary.stdout)["verdicts"]["fail"])
 
     def test_archived_observations_bind_raw_outputs_and_independent_grades(self):
-        archive = json.loads((ROOT / "research-craft/evals/flywheel/observed.json").read_text())
+        archive = json.loads((ROOT / "research/evals/flywheel/observed.json").read_text())
         counts = {"pass": 0, "fail": 0, "unresolved": 0}
         ids = []
         for run in archive["runs"]:

@@ -88,6 +88,16 @@ Treat these as warnings unless the content, brand, or interaction explicitly ear
 
 Do not answer these warnings with sterile minimalism. Create presence by committing to a focal relationship, stronger proportion, clearer typography, tighter evidence, deliberate density, and one organizing move that belongs to this content.
 
+## Concrete Craft Rules (Anti-Template Defaults)
+
+Apply these concrete guardrails unless the brief or existing design system explicitly overrides them:
+
+- **Break default color reflexes:** do not default to warm beige/cream + terracotta or dark slate + neon purple glow; derive palettes from the subject's real materials, lighting, and audience (e.g., chromatic color-blocking, deep forest/ink/marine darks, cool architectural stone, sunlit pastels, or crisp gallery light).
+- **Strict typography discipline:** use at most **2 font families** (`font-variant-numeric: tabular-nums` instead of a 3rd monospace font unless building a code/docs/terminal tool); lock at most **3 body font-size steps** below the hero (4 only for dense dashboards/tables; hero `<h1>` and navbar brand wordmark exempt); keep zero `< 13px` (`0.8125rem`) text above the fold; render all body paragraphs and lists at one consistent scale; use sentence case for UI labels instead of tracked-out `ALL CAPS` micro-labels.
+- **Match opening format & abandon the 50/50 split hero:** news, blogs, docs, dashboards, utility tools, and resumes open directly into live content with zero `100vh` marketing banner. When a hero is earned, abandon the cliché 50/50 split (`left H1 + paragraph + 2 buttons + bottom 3–4 KPI strip` beside a right media box): let the hero bleed to `y = 0` behind a borderless single-line nav, keep supporting copy `<= 25` words with at most 1 primary CTA and zero bottom KPI strip, commit to a bold spatial archetype (centered monumental + wide interactive stage, full-bleed takeover, layered foreground occlusion, or wall-to-wall poster choreography), and sustain that exact craft all the way to the footer.
+- **Zero decorative chrome & spec-led copy:** start sections directly with `<h1>`/`<h2>` (no eyebrow/kicker labels, no decorative non-interactive chips/badges/tags, no `01`/`02`/Roman heading prefixes unless a genuine sequence, no synthetic `"LIVE"`/`"SCROLL"` cues); use non-button controls (segmented toggle, tabs, radios, switches, `<select>`) for mode/filter choices instead of button walls; lead headings with user benefits rather than raw specs and keep headlines whole without `<br><em>` italic splits; name explicit CSS transition properties (`140–240ms`, ease-out, never `transition: all`) and honor `prefers-reduced-motion`.
+- **Full-page rendered audit:** inspect rendered screenshots across **both desktop opening viewport AND scrolled below-the-fold sections** at true desktop height plus **`390x844` mobile**, verifying single-line nav, clean scrolled header separation, zero collisions, and zero horizontal overflow.
+
 ## Use Fast Visual Tests
 
 - **Squint test:** blur detail; the dominant object and reading path should remain obvious.

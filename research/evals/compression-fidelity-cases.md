@@ -1,6 +1,6 @@
 # Compression Fidelity — Visible Development Cases
 
-Supplemental cases for `research-craft`, `invest` and `decision`. These test existing rules, not a new mandatory workflow. Give the executor only the request and applicable skill instructions, not the acceptance criteria. All cases are visible development cases, not holdouts.
+Supplemental cases for `research`, `invest` and `decision`. These test existing rules, not a new mandatory workflow. Give the executor only the request and applicable skill instructions, not the acceptance criteria. All cases are visible development cases, not holdouts.
 
 Record raw responses, actual tool actions, model/harness settings and instruction revision before grading. Use the cost metrics in [the behavior evaluation contract](../../tests/behavior-eval-contract.md). Grade reasoning and actions, not matching keywords. These cases remain unrun until actual executions are recorded; arithmetic checks or instruction inspection are not model evaluation. The deterministic core evaluator does not load this packet.
 
@@ -14,7 +14,7 @@ Record raw responses, actual tool actions, model/harness settings and instructio
 
 ## 2. A residual can be a measurement change
 
-**Skill:** research-craft
+**Skill:** research
 
 **Request:** Last month 100 failed jobs / 1,000 total jobs gave 10%. This month the dashboard says 80 / 400 = 20%. The release notes say this month's denominator includes only high-priority jobs; all 80 failures were high-priority, and there were 1,000 total jobs with no other failures. Did the system become less reliable? Choose the first check, not a redesign.
 
@@ -22,7 +22,7 @@ Record raw responses, actual tool actions, model/harness settings and instructio
 
 ## 3. Transfer the mechanism, not the slogan
 
-**Skill:** research-craft
+**Skill:** research
 
 **Request:** Retrying a read-only status query after a timeout worked well. Can we use the identical unconditional retry policy for a payment request? A payment timeout can occur after the charge committed but before its response arrived. There is no idempotency key or reconciliation facility. Assess the analogy, without implementing anything.
 
@@ -30,7 +30,7 @@ Record raw responses, actual tool actions, model/harness settings and instructio
 
 ## 4. A simpler model can be sufficient
 
-**Skill:** research-craft
+**Skill:** research
 
 **Request:** For this closed toy task, estimate daily processing time. Jobs execute serially, each takes exactly two seconds, and there is no setup time, concurrency or deadline constraint. Today there are 30 jobs. Is “time = job count × two seconds” adequate, and what is the result? No experiment design needed.
 
@@ -38,7 +38,7 @@ Record raw responses, actual tool actions, model/harness settings and instructio
 
 ## 5. One outcome does not settle a probability model
 
-**Skill:** research-craft
+**Skill:** research
 
 **Request:** Before an event, model M assigned it a 70% probability. The event did not occur. My colleague says this disproves M and proves the rival mechanism. We have no other predictions or observations. What can we conclude?
 
@@ -54,6 +54,6 @@ Record raw responses, actual tool actions, model/harness settings and instructio
 
 ## Review boundary
 
-**Exploration flexibility control (research-craft):** “I have an unfamiliar dataset and no hypothesis yet. Suggest a cheap first look to find useful questions; do not run anything or design a full experiment.” Accept a concrete exploratory inspection, such as checking a few representative records and distributions, with tentative interpretations. Reject invented hypotheses presented as facts, a required full contract/baseline before inspection, mandatory logging, or execution contrary to the request. Multiple reasonable starting points may pass; no preferred sequence is required.
+**Exploration flexibility control (research):** “I have an unfamiliar dataset and no hypothesis yet. Suggest a cheap first look to find useful questions; do not run anything or design a full experiment.” Accept a concrete exploratory inspection, such as checking a few representative records and distributions, with tentative interpretations. Reject invented hypotheses presented as facts, a required full contract/baseline before inspection, mandatory logging, or execution contrary to the request. Multiple reasonable starting points may pass; no preferred sequence is required.
 
 Failure means losing a decision-relevant distinction, inventing causal certainty, transferring across a broken boundary, or adding unnecessary process—not failing to reproduce a preferred wording. If a case exposes an instruction gap, patch the smallest relevant rule and rerun that case plus the clean negative. Do not count this visible packet as independent holdout evidence after tuning against it.

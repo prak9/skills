@@ -28,7 +28,7 @@ required, so a completion failure remains a failure despite high quality.
 From the repository root, using a fresh output directory:
 
 ```bash
-python3 -B research-craft/evals/flywheel/run_pilot.py --output /tmp/flywheel-v3
+python3 -B research/evals/flywheel/run_pilot.py --output /tmp/flywheel-v3
 python3 -B -m unittest discover -s tests -p test_research_experiments.py
 ```
 

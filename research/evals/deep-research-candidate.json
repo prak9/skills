@@ -27,10 +27,10 @@
     }
   ],
   "instruction_files_read": [
-    "/data/code/skills/research-craft/SKILL.md",
-    "/data/code/skills/research-craft/references/deep-research.md",
-    "/data/code/skills/research-craft/references/hypothesis-formation.md",
-    "/data/code/skills/research-craft/references/perspective-discovery.md"
+    "/data/code/skills/research/SKILL.md",
+    "/data/code/skills/research/references/deep-research.md",
+    "/data/code/skills/research/references/hypothesis-formation.md",
+    "/data/code/skills/research/references/perspective-discovery.md"
   ],
   "notes": "Six responses were produced sequentially in one shared context, not isolated sessions. Only the selected Skill and three relevant references were read; no fictional sources were retrieved, no research actions were executed, and no handoff files from the prompts were written."
 }

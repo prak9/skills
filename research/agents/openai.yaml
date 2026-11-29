@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research (Parallel Deep Research & Experimental Methods)"
+  short_description: "Run parallel multi-agent deep research surveys and design falsifiable experiments, ablations, and evaluation checks"
+  default_prompt: "Use $research to conduct parallel primary-source deep research or design/audit an empirical comparison, preserving evaluation boundaries and reporting verified evidence plus unresolved gaps."

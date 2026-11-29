@@ -19,6 +19,7 @@ REMOVED_SKILLS = (
     "performance-patterns",
     "iterate",
     "eli5",
+    "research-craft",
 )
 
 
@@ -68,7 +69,7 @@ class SkillContractTests(unittest.TestCase):
         decision_description = description("decision")
         writing_description = description("writing")
         review_description = description("code-review-craft")
-        research_description = description("research-craft")
+        research_description = description("research")
 
         self.assertIn("不用于普通股票研究", decision_description)
         self.assertIn("文本本身是主要交付物", writing_description)
@@ -243,8 +244,8 @@ class SkillContractTests(unittest.TestCase):
         self.assertTrue(any(case.get("forbidden_skills") for case in cases))
 
     def test_research_craft_routes_model_instruction_migrations_on_demand(self) -> None:
-        skill = skill_text("research-craft")
-        migration = reference_text("research-craft", "instruction-migration.md")
+        skill = skill_text("research")
+        migration = reference_text("research", "instruction-migration.md")
 
         self.assertIn("references/instruction-migration.md", skill)
         self.assertIn("Model-only baseline", migration)
@@ -310,15 +311,15 @@ class SkillContractTests(unittest.TestCase):
                     )
 
     def test_argument_audit_keeps_its_domain_adapters(self) -> None:
-        self.assertIn("Argument integrity", skill_text("research-craft"))
+        self.assertIn("Argument integrity", skill_text("research"))
         self.assertIn("Audit The Approval Argument", skill_text("code-review-craft"))
         self.assertIn("核心概念一致", skill_text("writing"))
         self.assertIn("是否分清事实、假设和推断", skill_text("decision"))
 
     def test_agent_harness_closes_verification_before_scaling_autonomy(self) -> None:
-        skill = skill_text("research-craft")
+        skill = skill_text("research")
         harness = (
-            ROOT / "research-craft" / "references" / "harness-engineering.md"
+            ROOT / "research" / "references" / "harness-engineering.md"
         ).read_text(encoding="utf-8")
 
         self.assertIn("verification closure", skill.lower())
@@ -353,7 +354,7 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("中介、交互与反馈", causal)
 
     def test_model_boundary_audit_has_domain_guardrails(self) -> None:
-        self.assertIn("latent construct / model boundary", skill_text("research-craft"))
+        self.assertIn("latent construct / model boundary", skill_text("research"))
 
         invest = "\n".join(
             [

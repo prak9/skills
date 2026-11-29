@@ -9,7 +9,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-spec = importlib.util.spec_from_file_location("run_experiment", ROOT / "research-craft/scripts/run_experiment.py")
+spec = importlib.util.spec_from_file_location("run_experiment", ROOT / "research/scripts/run_experiment.py")
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 

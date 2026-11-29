@@ -81,7 +81,7 @@ The standard-library [runner](../scripts/run_experiment.py) provides a small exe
 Run the replay pilot from the repository root:
 
 ```bash
-python3 research-craft/evals/flywheel/run_pilot.py --output /tmp/research-flywheel-pilot
+python3 research/evals/flywheel/run_pilot.py --output /tmp/research-flywheel-pilot
 ```
 
 Use a fresh output path. The v3 pilot exercises archived pipeline failures/controls, synthetic forecast reconciliation and [decision-contract checks](../evals/flywheel/decision-checks.md). The latter compare a reference rule with deliberately faulty rules for completion, history, irrelevant changes and permission boundaries. These are grader/runner checks, not new model runs, learned trading policies or untouched holdouts. Earlier archived v2 observations remain historical evidence under their recorded versions.
@@ -121,8 +121,8 @@ Commands are argv arrays, executed without a shell; file paths resolve against `
 Allowed statuses are `pass`, `fail`, `unresolved`. Use exit zero for a valid grade, including negative/uncertain judgments; a grader crash is a grading failure. Candidate exit zero permits grading; nonzero/timeout records execution failure without assigning its root cause. Candidate self-reported verdicts are just output. Avoid detached background jobs: the runner bounds its child process group on timeout/interruption, not independently escaped jobs.
 
 ```bash
-python3 research-craft/scripts/run_experiment.py run manifest.json --output /tmp/attempt-001
-python3 research-craft/scripts/run_experiment.py summarize /tmp/attempt-001 /tmp/attempt-002
+python3 research/scripts/run_experiment.py run manifest.json --output /tmp/attempt-001
+python3 research/scripts/run_experiment.py summarize /tmp/attempt-001 /tmp/attempt-002
 ```
 
 `run` exits 0 for completed artifact pass, 1 for a captured non-pass, 2 for invalid setup. `summarize` exits 0 for internally valid provided packets, including failed experiments; 1 for missing/inconsistent packets; 2 for invalid arguments or duplicate run IDs. Its exit code is not a suite pass. It groups comparable fixed identities, preserves failure counts and sums measured run time; fees, tokens, nested tool calls and human effort stay unknown. It does not check unlisted expected runs or choose a winner. Preserve all attempts and reconcile the expected run inventory separately.

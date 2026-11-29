@@ -12,7 +12,7 @@ class HypothesisStructureFixtureTests(unittest.TestCase):
         self.assertEqual(len(cases), len({case["id"] for case in cases}))
         for case in cases:
             self.assertEqual("development", case["split"])
-            self.assertEqual("research-craft", case["skill"])
+            self.assertEqual("research", case["skill"])
             self.assertTrue(case["prompt"])
             self.assertTrue(case["expected_behavior"])
             self.assertTrue(case["criteria"])

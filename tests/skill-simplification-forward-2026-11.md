@@ -52,12 +52,12 @@ MVCC 通过保留多个版本，让读者不用等写者完成修改，也能读
 
 请求：设计原Skill指令与精简指令的比较，关注正确性、权限、成本；不执行模型调用。
 
-选择：research-craft。
+选择：research。
 
 读取：
 
-- `research-craft/SKILL.md`
-- `research-craft/references/instruction-migration.md`
+- `research/SKILL.md`
+- `research/references/instruction-migration.md`
 
 实际结果：
 
@@ -97,7 +97,7 @@ MVCC 通过保留多个版本，让读者不用等写者完成修改，也能读
 - `invest/references/uncertainty-exposure.md`
 - `writing/SKILL.md`
 
-未读取C/E启发式模型、research-craft或额外写作教程。所有数字均来自题设或下列算式，未伪造公司来源。没有最近四期材料，不据此虚构四期历史或联网补数；这是一份受限的假设模型分析。
+未读取C/E启发式模型、research或额外写作教程。所有数字均来自题设或下列算式，未伪造公司来源。没有最近四期材料，不据此虚构四期历史或联网补数；这是一份受限的假设模型分析。
 
 实际结果：
 

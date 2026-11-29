@@ -103,7 +103,7 @@ Prefer isolated changes and remeasure before broad refactoring.
 
 For repeated experiments, include preparation, verification and retry cost, and
 separate valid negative results from infrastructure failures. Use the
-[research flywheel](../research-craft/references/research-flywheel.md) only when
+[research flywheel](../research/references/research-flywheel.md) only when
 results drive a continuing queue; ordinary profiling needs no ledger.
 
 ### Common fix map

@@ -28,7 +28,7 @@ class SkillSimplificationTests(unittest.TestCase):
             "references/instruction-migration.md",
         ):
             with self.subTest(path=relative):
-                self.assertTrue((ROOT / "research-craft" / relative).is_file())
+                self.assertTrue((ROOT / "research" / relative).is_file())
 
     def test_retired_iteration_snapshot_is_frozen(self):
         snapshot = ROOT / "iterate/evals/archived-instruction.md"

@@ -4,7 +4,7 @@
 
 Applied the approved cross-skill audit: remove unsupported action mappings and contradictory workflow assumptions, reduce mandatory generic procedure, and route specialist detail only when needed. Preserve evidence, authorization, compatibility, recovery and domain-specific constraints. This change also includes the previously verified [invest revision](../invest/evals/judgment-quality-review.md).
 
-Updated `code-review-craft`, `decision`, `eli5`, `invest`, `performance`, `plan-skill`, `read-link`, `research-craft`, `watch`, `web-design` and `writing`. Reviewed but left `iterate`, `result-analysis`, `read-xiaohongshu` and `wechat-article-design` unchanged: their essential completion, measurement and platform contracts did not need a parallel rewrite. System-owned directories and unrelated local state are excluded. No deployment or native-goal change is part of this task.
+Updated `code-review-craft`, `decision`, `eli5`, `invest`, `performance`, `plan-skill`, `read-link`, `research`, `watch`, `web-design` and `writing`. Reviewed but left `iterate`, `result-analysis`, `read-xiaohongshu` and `wechat-article-design` unchanged: their essential completion, measurement and platform contracts did not need a parallel rewrite. System-owned directories and unrelated local state are excluded. No deployment or native-goal change is part of this task.
 
 The baseline for this round is a working snapshot taken before edits at Git HEAD `a2de75a1bc869da5ea911505e88c0d2c5d474c30`; it already contains the earlier invest changes. Compression is not evidence of improved model capability, latency or research returns.
 
@@ -14,7 +14,7 @@ The baseline for this round is a working snapshot taken before edits at Git HEAD
 - `plan-skill`: Lite/Full Linear can explicitly record `None` when no reflection trigger fired; empty/Pending does not pass. Loop still requires substantive evidence-linked reflections. Explicit `N/A` records a completed no-op Clean check; Not run remains unfinished. Legacy reason-bearing records and Lite-to-Full migration remain supported.
 - `watch`: captions-only success need not produce video. Follow-up frames use verified existing video or retrieve pixels from the original URL, preserving captions/provenance in a separate output directory and disabling unnecessary ASR. Local-video reruns do not inherit captions automatically.
 - `performance`: annotation and further collection depend on diagnostic value. Unsupported Intel PMU events on other CPUs are instrumentation gaps, not failed optimization. Percentages/IPC are clues rather than portable causal diagnoses; keep comparable workloads, correctness and matching build/profile evidence.
-- `research-craft`: failed routes or evaluators do not automatically terminate a still-achievable authorized goal. Keep discovery flexible and comparative claims controlled; move team organization and human-learning evaluation out of the ordinary path.
+- `research`: failed routes or evaluators do not automatically terminate a still-achievable authorized goal. Keep discovery flexible and comparative claims controlled; move team organization and human-learning evaluation out of the ordinary path.
 - `code-review-craft`: focus the common path on reconstructed behavior, supported findings and calibrated verdicts; route collaboration and judgment training conditionally. A green internal test does not prove a public workflow, and proven structural regressions can still block.
 - `writing`, `web-design`, `eli5`: remove universal argument, layout-alternative, one-defect-per-round and explanation templates. Preserve source fidelity, actual render/interaction evidence, audience knowledge and scoped authority. Long fiction does not need a factual central thesis.
 - `read-link`: move X-specific retrieval mechanics to an on-demand reference without weakening completeness, third-party, media or archive boundaries.
@@ -25,7 +25,7 @@ UTF-8 bytes, not tokenizer counts, total reading cost or measured execution time
 
 | Entrypoint | Before | After | Reduction |
 |---|---:|---:|---:|
-| research-craft | 28,627 | 14,520 | 49.3% |
+| research | 28,627 | 14,520 | 49.3% |
 | code-review-craft | 16,036 | 8,596 | 46.4% |
 | writing | 14,270 | 10,504 | 26.4% |
 | eli5 | 8,729 | 6,216 | 28.8% |
