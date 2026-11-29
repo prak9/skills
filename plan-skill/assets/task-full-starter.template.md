@@ -52,8 +52,9 @@
 
 ## Completion Review
 
-- Final result: pending
 - Evidence: pending
+- Final result: pending
+- Decisions made without asking: None
 - Unverified / residual risk: pending
 - Memory writeback: pending: add `R-*`, `D-*`, or `F-*` only for triggered durable learning
 - Remaining work: N-001

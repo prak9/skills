@@ -24,7 +24,7 @@ Use the four lenses to search—not to build a permanent four-bucket inventory (
 
 **Anti-cognitive-surrender rules before execution:**
 - **Surface intent debt:** explicitly name undecided audience, out-of-scope items, and definition of done instead of silently filling in defaults behind a polished draft.
-- **Hypothesis-first:** on non-trivial or high-stakes tasks, record a concise initial hypothesis (even a rough one) before delegating exploration or design, so fluent output does not anchor judgment.
+- **Hypothesis-first:** on non-trivial or high-stakes tasks, record a concise initial hypothesis (even a rough one) before delegating exploration or design, so fluent output does not anchor judgment (in Lite plans, record it under `Material assumptions` or `Active unknowns` rather than inventing a new section).
 - **Primary sources over summary chains:** inspect and pass raw primary artifacts (source code, specs, raw data, logs) rather than chaining summaries of summaries across agents.
 - **Two-round reset:** if a second round of prompt or plan tweaks still misses the mark, stop patching constraints and rewrite the request/contract cleanly from intent.
 
