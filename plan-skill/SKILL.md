@@ -5,69 +5,52 @@ description: 为复杂工程、跨会话协作或高风险执行建立可恢复�
 
 # Plan Skill
 
-Keep the lightest state that lets work resume without chat history and finish with evidence. This skill owns durable execution state, not domain research, upstream decisions or final prose.
+Keep the lightest state that lets work resume without chat history and finish with verifiable evidence. This skill owns durable execution state and an anti-cognitive-surrender loop (**Frame → Execute & Verify → Evidence-First Handoff**), not domain research, upstream decisions, or final prose.
 
-## Goal And Acceptance First
-
-Before decomposition or execution, state the observable outcome, scope/bounds and evidence that will decide completion. Resolve ambiguity that would materially change the result or pass/fail judgment; activity and executor self-report are not acceptance evidence.
-
-For plan-only requests or an explicitly retained gate, show the contract and wait before recording `Confirmed`. For an already authorized, unambiguous build/fix request, restate and record it, then proceed without redundant approval. Durable state stays `Contract status: Draft` until resolved; no executable nodes or execution under a Draft contract. Planning alone never authorizes implementation or external effects.
-
-## Choose The Surface
+## 1. Choose The Surface
 
 | Surface | Use when | Authority |
 |---|---|---|
 | Inline | Ordinary single-session execution without a durable-plan need | Conversation/tool plan; create no files and skip `init_plan.py` |
-| Lite | A short recoverable plan is useful | One `program.md` owns outcome, constraints, acceptance, nodes, evidence and material reflection |
-| Full | Multiple owners, handoff, risk or accumulated state no longer fits one file | `program.md` owns the project contract/index; task packages alone own task status and atomic evidence; `memory.md` holds durable decisions/findings/runs |
+| Lite | A short recoverable plan is useful | One `program.md` owns outcome, constraints, acceptance, nodes, evidence, and material reflection |
+| Full | Multiple owners, handoff, risk, or accumulated state outgrows one file | `program.md` owns contract/index; task packages own task status and atomic evidence; `memory.md` holds durable decisions/findings/runs |
 | Loop | Full state must converge through repeated experiments/verification | Full plus a finite Loop contract and consequential run records |
 
-Prefer Inline/Lite. Step count or the word “complex” does not justify a larger artifact set. Create tasks just in time and generated outputs only when needed; never hand-maintain a second derivable status view. Code, tests, receipts and runtime outputs are facts; Markdown points to them.
+Prefer Inline/Lite. Create task packages just in time and generated outputs only when needed; never hand-maintain a second derivable status view. Code, tests, receipts, and runtime outputs are facts—Markdown points to them. For Lite/Full/Loop, initialize with `scripts/init_plan.py <project-root> --title "<title>"` (add `--profile full` only when justified), upgrade Lite via `scripts/upgrade_plan.py --dry-run <project-root>`, and pass `scripts/validate_plan.py --strict <project-root>` before execution authority.
 
-For Lite/Full/Loop, `scripts/init_plan.py <project-root> --title "<title>"` creates a scaffold; add `--profile full` only when justified. Fill applicable fields, not imaginary work. New/upgraded state must pass `scripts/validate_plan.py --strict <project-root>` before it becomes execution authority. Upgrade Lite in place with `scripts/upgrade_plan.py <project-root>`, first using `--dry-run` when inspecting the migration.
+## 2. Pre-Flight: Goal, Intent Debt & Hypothesis
 
-## Execution And Recovery
+Before decomposing or executing, state the observable outcome, scope/bounds, and pass/fail evidence. Activity and executor self-report are never acceptance evidence.
 
-Decompose around observable behavior and uncertainty, not file lists. Prefer the smallest end-to-end slice that yields trustworthy evidence; give it a decisive verifier and a relevant failure/boundary case before execution. For non-code work use a discriminating probe or reviewable artifact rather than forcing runnable code.
+- **Resolve material ambiguity & intent debt:** surface undecided audience, out-of-scope items, and definition of done instead of silently filling in defaults. For non-trivial/high-stakes tasks, record an initial hypothesis before delegating so fluent output does not anchor judgment.
+- **Primary sources over summary chains:** inspect and pass raw primary artifacts rather than chaining agent summaries. If a second round of prompt/plan tweaks still misses the mark, stop patching and rewrite the contract from intent.
+- **Contract gate:** for plan-only requests or an explicitly retained gate, show the contract and wait before recording `Confirmed`. For an already authorized, unambiguous request, restate and record it, then proceed without redundant approval. No execution under `Contract status: Draft`; planning alone never authorizes implementation or external effects.
 
-Resume from `program.md`, the active task and their referenced evidence. Treat the prior trail and git history as authoritative for completed steps: diff done versus pending and pick up from the resume point rather than re-running prior repros or redoing finished work from scratch, while still verifying inherited terminal claims against the real artifact (self-report is not proof). Reconcile changed load-bearing premises and actual effects before using the saved next action; preserve unrelated verified work. A failed attempt must not overwrite the best verified result. A failed verifier changes an assumption, plan or implementation; if two or more fixes sharing one premise fail the same gate, stop patching and test the premise directly. If the checker passes but reality fails, repair the acceptance sensor rather than trusting the green mark. On an explicit pause, stop at an atomic boundary, cancel nested subagents, take no irreversible action (no PR or push), and leave a cold-start checkpoint pointing to files on disk rather than diff dumps.
+## 3. Execute, Verify & Recover
 
-Recover why the current route was chosen, its still-supported premises, unresolved questions and next acceptance check—not only node status. Read the smallest linked evidence set that can settle the next action; unchanged source bytes do not validate a finding contradicted by new evidence. Keep domain facts in their existing records and link their decision consequence here rather than copying a second research ledger into the plan.
+Decompose around observable behavior and uncertainty, not file lists. Prefer the smallest end-to-end slice with a decisive verifier finer than the change slice.
 
-Update existing records when evidence changes the route. Research discoverable unknowns and choose reversible details within accepted bounds; stop dependent work only when changing a locked outcome, acceptance, authority or real risk requires the user's decision. Do not add a parallel diary or approval process.
+- **Anti-verification-surrender:** for every material verifier, know both **what green proves** and **what green does NOT prove (blind spots)**. If the checker passes but reality fails, repair the acceptance sensor rather than trusting green. If two or more fixes sharing one premise fail the same gate, stop patching and test the premise directly.
+- **Cold-start resume:** recover from `program.md`, the active task, git history, and referenced evidence (never re-run finished work or ignore changed load-bearing premises; verify inherited claims against real artifacts). Preserve unrelated verified work; a failed attempt must not overwrite the best verified result.
+- **Pause & budget slimming:** on an explicit pause, stop at an atomic boundary, cancel nested subagents, take no irreversible action, and leave a cold-start checkpoint pointing to files on disk. When `program.md` exceeds `300` lines / `5` banners or `memory.md` exceeds `500` lines, run `scripts/slim_plan.py --dry-run <project-root>` then `scripts/slim_plan.py <project-root>`.
+- **Loop discipline:** Loop mode requires a finite budget, bounded scope, independent checker, granularity alignment, frozen calibration, and explicit stop conditions (distinguishing goal completion, convergence, budget exhaustion, and blockage).
 
-Handoff and completion need consistent state, not an automatic cleanup pass or `N/A` marker. Use Clean only when accumulated or conflicting state impairs recovery; preserve existing opted-in metadata. When `program.md` exceeds its context budget (`> 300` lines or `> 5` leading status banners) or `memory.md` grows large (`> 500` lines), run `scripts/slim_plan.py --dry-run <project-root>` then `scripts/slim_plan.py <project-root>` to losslessly archive historical state and build `archive/memory-index.jsonl`. Evidence that still covers unchanged code, inputs and conditions can be reused.
+## 4. Completion & Evidence-First Handoff
 
-## Conditional References
+Before advancing dependent work or closing, write consequential results and evidence to the existing authoritative record (`Lite` -> `program.md`; `Full/Loop` -> `memory.md` and task packages); chat text alone is not durable writeback.
 
-Read only the branch that changes the current plan:
+- **Evidence before summary:** lead completion handoffs with exact verification commands and raw evidence pointers *before* narrative prose.
+- **Surface silent decisions & blind spots:** explicitly list `Decisions made without asking` (defaults/scope trims resolved autonomously) and `Not checked` (residual risks or unverified paths).
+- **Clean boundaries:** use `待验收` only for an explicitly retained owner decision after technical evidence passes; blockers name missing condition, owner, and unblock action. Archive or delete temporary execution plans once finished so stale plans do not pollute future context.
+- **Upstream handoff:** reuse upstream goals, facts, constraints, conclusions, and evidence; do not rerun upstream work unless missing or contradictory, and do not invoke all four skills by default.
 
-| Condition | Reference |
+## Conditional Lifecycle References
+
+Read only the lifecycle reference needed for the current step (optional evidence-validity snapshots are never created by default):
+
+| Lifecycle Stage / Trigger | Reference |
 |---|---|
-| Several plausible goals/routes | `references/concept-refinement.md` |
-| Material unknown or deviation | `references/unknowns-contract.md` |
-| Solution preferences or method/objective conflict | `references/preference-contract.md` |
-| Unresolved readiness decision | `references/pre-execution-grill.md` |
-| Loop or unattended repeated execution | `references/foundation-contract.md`, `references/loop-contract.md` |
-| Parallel ownership, ports, migration or public workflow change | `references/executable-spec-contract.md` |
-| A material event changes reusable learning | `references/reflection-contract.md` |
-| Recovery difficulty, duplicate or conflicting state | `references/clean-contract.md` |
-| Setting `阻塞`, `待验收` or `完成` | `references/status-and-completion.md` |
-| Shared abstraction change | `references/abstraction-quality.md` |
-| Auditing/repairing state or changing recovery behavior | `references/audit-checklist.md` |
-
-Opt into `references/evidence-validity.md` only when source-validity snapshots are needed across interruptions; a snapshot is never created by default. Fingerprints detect changes, not behavioral coverage. Recovery changes require the audit reference's isolated interruption probe; ordinary resumes do not.
-
-For an authorized repeated research loop, link existing run/grade/finding/change IDs and raw evidence; use [the flywheel contract](../research-craft/references/research-flywheel.md) only for that case.
-
-## Completion
-
-Before advancing work that depends on a consequential result, write the result and its evidence to the existing authoritative record; a chat report alone is not durable writeback. Lite uses `program.md`; Full/Loop uses `memory.md` for decisions/findings and task packages for node evidence. Read `references/reflection-contract.md` when its material-learning trigger fires. Reuse domain records through links rather than duplicating their contents.
-
-A completed node has acceptance evidence, not merely a report that it ran. Lite/Full Linear record reflection only for material learning; Loop records an evidence-linked reflection per verified attempt. Preserve locked bounds, stable IDs, raw evidence and consequential history; summaries are decision records, not hidden chain-of-thought.
-
-Loop requires a finite budget, bounded scope, independent checker, sensor/granularity alignment, calibration and stop conditions. Keep goal completion, search convergence, budget exhaustion and blockage distinct; don't invent a budget or claim global optimality.
-
-Use `待验收` only for an explicitly retained owner decision after technical evidence passes. A blocker names the missing condition, owner and recovery action. Do not keep completed work open for optional polish or mark an authorized unfinished delivery complete. When a temporary execution plan (`program.md` or task package) has served a finished change and is not an authorized long-lived ledger, archive or delete it on completion so stale plans do not pollute future codebase context.
-
-Reuse upstream goals, facts, constraints, conclusions and evidence. Boundary and handoff: do not rerun upstream work unless missing or contradictory, and do not invoke all four by default.
+| Open directions, material unknowns/intent debt, tradeoff conflicts, or readiness gate | [references/framing-and-readiness.md](references/framing-and-readiness.md) |
+| Loop/unattended runs, verification blind spots, parallel ownership, ports, or public doc journeys | [references/loop-and-verification.md](references/loop-and-verification.md) |
+| Setting `阻塞`/`待验收`/`完成`, triggered `R-*` reflection, or evidence-first handoff | [references/completion-and-handoff.md](references/completion-and-handoff.md) |
+| Recovery difficulty/Clean, optional source-validity snapshots, or auditing recovery changes | [references/maintenance-and-audit.md](references/maintenance-and-audit.md) |

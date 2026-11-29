@@ -168,8 +168,8 @@ class SkillContractTests(unittest.TestCase):
 
     def test_plan_optional_evidence_snapshot_keeps_legacy_plans_compatible(self) -> None:
         text = skill_text("plan-skill")
-        reference = reference_text("plan-skill", "evidence-validity.md")
-        self.assertIn("references/evidence-validity.md", text)
+        reference = reference_text("plan-skill", "maintenance-and-audit.md")
+        self.assertIn("references/maintenance-and-audit.md", text)
         self.assertIn("never created by default", text)
         self.assertIn("skip `init_plan.py`", text)
         self.assertIn("Old plans keep", reference)
@@ -177,7 +177,7 @@ class SkillContractTests(unittest.TestCase):
             self.assertIn(status, reference)
 
     def test_lite_completion_does_not_require_a_second_record(self) -> None:
-        completion = reference_text("plan-skill", "status-and-completion.md")
+        completion = reference_text("plan-skill", "completion-and-handoff.md")
         self.assertNotIn("findings are written once to `memory.md`", completion)
         self.assertRegex(completion, r"Lite[^\n]*`program\.md`")
         self.assertRegex(completion, r"Full/Loop[^\n]*`memory\.md`")

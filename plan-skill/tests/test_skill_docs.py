@@ -10,117 +10,89 @@ PLAN_SKILL_ROOT = Path(__file__).resolve().parents[1]
 class SkillDocsTests(unittest.TestCase):
     def test_skill_is_a_compact_router_with_progressive_disclosure(self) -> None:
         skill = (PLAN_SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
-        reference = PLAN_SKILL_ROOT / "references" / "status-and-completion.md"
-        abstraction_reference = PLAN_SKILL_ROOT / "references" / "abstraction-quality.md"
-        readiness_reference = PLAN_SKILL_ROOT / "references" / "pre-execution-grill.md"
-        preference_reference = PLAN_SKILL_ROOT / "references" / "preference-contract.md"
-        unknowns_reference = PLAN_SKILL_ROOT / "references" / "unknowns-contract.md"
-        reflection_reference = PLAN_SKILL_ROOT / "references" / "reflection-contract.md"
-        foundation_reference = PLAN_SKILL_ROOT / "references" / "foundation-contract.md"
-        executable_spec_reference = (
-            PLAN_SKILL_ROOT / "references" / "executable-spec-contract.md"
-        )
-        loop_reference = PLAN_SKILL_ROOT / "references" / "loop-contract.md"
-        clean_reference = PLAN_SKILL_ROOT / "references" / "clean-contract.md"
+        framing_ref = PLAN_SKILL_ROOT / "references" / "framing-and-readiness.md"
+        loop_ref = PLAN_SKILL_ROOT / "references" / "loop-and-verification.md"
+        completion_ref = PLAN_SKILL_ROOT / "references" / "completion-and-handoff.md"
+        maintenance_ref = PLAN_SKILL_ROOT / "references" / "maintenance-and-audit.md"
         agent_config = (PLAN_SKILL_ROOT / "agents" / "openai.yaml").read_text(
             encoding="utf-8"
         )
 
-        self.assertTrue(reference.is_file())
-        self.assertIn("references/status-and-completion.md", skill)
-        self.assertIn("references/pre-execution-grill.md", skill)
-        self.assertIn("references/preference-contract.md", skill)
-        self.assertIn("references/unknowns-contract.md", skill)
-        self.assertIn("references/reflection-contract.md", skill)
-        self.assertIn("references/foundation-contract.md", skill)
-        self.assertIn("references/executable-spec-contract.md", skill)
-        self.assertIn("references/abstraction-quality.md", skill)
-        self.assertIn("references/loop-contract.md", skill)
-        self.assertIn("references/clean-contract.md", skill)
+        for ref in (framing_ref, loop_ref, completion_ref, maintenance_ref):
+            self.assertTrue(ref.is_file(), f"Missing consolidated reference: {ref.name}")
+            self.assertIn(f"references/{ref.name}", skill)
+
         self.assertNotIn("### Size Work", skill)
         self.assertNotIn("## Memory Discipline", skill)
-        self.assertLessEqual(len(skill.splitlines()), 130)
+        self.assertLessEqual(len(skill.splitlines()), 100)
         self.assertIn("lightest", agent_config.lower())
 
-        details = reference.read_text(encoding="utf-8")
-        self.assertIn("# Status And Completion Contract", details)
-        self.assertIn("## Status Transitions", details)
-        self.assertIn("## Completion Bar", details)
-        self.assertTrue(abstraction_reference.is_file())
-        self.assertIn("references/abstraction-quality.md", skill)
-        self.assertTrue(readiness_reference.is_file())
-        self.assertIn("references/pre-execution-grill.md", skill)
+        framing = framing_ref.read_text(encoding="utf-8")
+        for token in (
+            "Strategic",
+            "Tactical",
+            "Declarative",
+            "Imperative",
+            "Known knowns",
+            "Known unknowns",
+            "Unknown knowns",
+            "Unknown unknowns",
+            "blind-spot pass",
+            "implementation-notes.md",
+            "False-positive loop",
+            "intent debt",
+            "Hypothesis-first",
+        ):
+            self.assertIn(token, framing)
 
-        self.assertTrue(preference_reference.is_file())
-        preference = preference_reference.read_text(encoding="utf-8")
-        self.assertIn("# Preference And Tradeoff Contract", preference)
-        self.assertIn("## Find The Crux", preference)
-        self.assertIn("Strategic", preference)
-        self.assertIn("Tactical", preference)
-        self.assertIn("Declarative", preference)
-        self.assertIn("Imperative", preference)
+        loop = loop_ref.read_text(encoding="utf-8")
+        for token in (
+            "Intent / setpoint",
+            "Verification must be finer than the change",
+            "maker's narrative",
+            "judgment coverage map",
+            "Comprehension Debt",
+            "what green does NOT prove",
+            "Max iterations",
+            "Checker / independence",
+            "Sensor stack / evidence path",
+            "Granularity alignment",
+            "Evaluator version / calibration",
+            "Current Loop Attempt",
+            "differential",
+            "Independent Work Packet",
+        ):
+            self.assertIn(token, loop)
 
-        self.assertTrue(unknowns_reference.is_file())
-        unknowns = unknowns_reference.read_text(encoding="utf-8")
-        self.assertIn("# Unknowns Discovery Contract", unknowns)
-        self.assertIn("Known knowns", unknowns)
-        self.assertIn("Known unknowns", unknowns)
-        self.assertIn("Unknown knowns", unknowns)
-        self.assertIn("Unknown unknowns", unknowns)
-        self.assertIn("blind-spot pass", unknowns)
-        self.assertIn("implementation-notes.md", unknowns)
+        completion = completion_ref.read_text(encoding="utf-8")
+        for token in (
+            "## 1. Status Vocabulary & Transitions",
+            "## 2. Node Reflection (`R-*`)",
+            "## 3. Completion Bar & Evidence-First Handoff",
+            "Full Linear",
+            "Loop",
+            "Wrong / changed",
+            "Right / preserve",
+            "hidden chain-of-thought",
+            "Evidence before summary",
+            "Decisions made without asking",
+            "Not checked",
+        ):
+            self.assertIn(token, completion)
 
-        self.assertTrue(reflection_reference.is_file())
-        reflection = reflection_reference.read_text(encoding="utf-8")
-        self.assertIn("# Node Reflection Contract", reflection)
-        self.assertIn("## Reflect On Consequential Events", reflection)
-        self.assertIn("Full Linear", reflection)
-        self.assertIn("Loop", reflection)
-        self.assertIn("Wrong / changed", reflection)
-        self.assertIn("Right / preserve", reflection)
-        self.assertIn("hidden chain-of-thought", reflection)
-
-        self.assertTrue(foundation_reference.is_file())
-        foundation = foundation_reference.read_text(encoding="utf-8")
-        self.assertIn("# Foundation Engineering Contract", foundation)
-        self.assertIn("Intent / setpoint", foundation)
-        self.assertIn("Verification must be finer than the change", foundation)
-        self.assertIn("maker's narrative", foundation)
-        self.assertIn("judgment coverage map", foundation)
-        self.assertIn("Comprehension Debt", foundation)
-
-        self.assertTrue(executable_spec_reference.is_file())
-        executable_spec = executable_spec_reference.read_text(encoding="utf-8")
-        self.assertIn("# Executable Specification Contract", executable_spec)
-        self.assertIn("## Treat Reference Behavior As Evidence", executable_spec)
-        self.assertIn("## Write An Independent Work Packet", executable_spec)
-        self.assertIn("differential", executable_spec)
-
-        abstraction = abstraction_reference.read_text(encoding="utf-8")
-        self.assertIn("# Abstraction Quality Gate", abstraction)
-        self.assertIn("## Gate Fields", abstraction)
-        self.assertIn("Concept count / indirection", abstraction)
-
-        readiness = readiness_reference.read_text(encoding="utf-8")
-        self.assertIn("# Pre-Execution Grill And Readiness Gate", readiness)
-        self.assertIn("## Run The Grill", readiness)
-        self.assertIn("False-positive loop", readiness)
-
-        loop = loop_reference.read_text(encoding="utf-8")
-        self.assertIn("# Loop Contract", loop)
-        self.assertIn("Max iterations", loop)
-        self.assertIn("Checker / independence", loop)
-        self.assertIn("Sensor stack / evidence path", loop)
-        self.assertIn("Granularity alignment", loop)
-        self.assertIn("Evaluator version / calibration", loop)
-        self.assertIn("Current Loop Attempt", loop)
-
-        self.assertTrue(clean_reference.is_file())
-        clean = clean_reference.read_text(encoding="utf-8")
-        self.assertIn("# Clean Contract", clean)
-        self.assertIn("## Triggers", clean)
-        self.assertIn("## Preserve And Retire", clean)
-        self.assertIn("## Completion Bar", clean)
+        maintenance = maintenance_ref.read_text(encoding="utf-8")
+        for token in (
+            "## 1. Clean & Automated Slimming",
+            "## 2. Optional Evidence Validity Snapshot",
+            "## 3. Audit Checklist & Interruption Probe",
+            "Preserve vs. Retire",
+            "Completion Bar",
+            "valid_in_recorded_scope",
+            "stale",
+            "evidence_missing",
+            "uncheckable",
+        ):
+            self.assertIn(token, maintenance)
 
     def test_default_context_surfaces_have_explicit_budgets(self) -> None:
         skill = (PLAN_SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
@@ -141,11 +113,10 @@ class SkillDocsTests(unittest.TestCase):
             for path in PLAN_SKILL_ROOT.rglob("*.md")
         )
 
-        self.assertLessEqual(len(skill.splitlines()), 130)
+        self.assertLessEqual(len(skill.splitlines()), 100)
         self.assertLessEqual(len(lite.splitlines()), 53)
         for text in (lite, full):
             self.assertIn("Contract status", text)
-        for text in (lite, full):
             self.assertIn("Strategic defaults", text)
             self.assertIn("Tactical objective", text)
             self.assertIn("Imperative bounds", text)

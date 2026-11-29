@@ -21,7 +21,7 @@ Recover intent, base revision, acceptance criteria and protected properties from
 
 Calibrate depth to consequences and reversibility. Auth, billing, migrations, concurrency, destructive operations and public APIs deserve closer scrutiny than formatting; use actual lifecycle and workload, not hypothetical scale.
 
-Check that the description matches the diff and that the change is a coherent, independently safe step with relevant tests. If mixed churn or breadth prevents reliable review, state the coverage limit and suggest concrete split boundaries. Do not simulate whole-change approval.
+Check that the description matches the diff and that the change is a coherent, independently safe step with relevant tests. Look past the diff for **silent decisions** omitted from the summary (changed defaults, scope trims, reinterpreted conflicting requirements, or transaction/ordering shifts). If mixed churn or breadth prevents reliable review, state the coverage limit and suggest concrete split boundaries. Do not simulate whole-change approval.
 
 Inspect the load-bearing design early, then every assigned line in a logical order. Trace inputs through state transitions to outputs, side effects, cleanup and recovery; check ownership, trust, malformed inputs, retries, partial success, interruption, concurrency and compatibility where relevant.
 
@@ -33,7 +33,7 @@ Before approval, be able to explain what the code does, why, what must remain tr
 
 - Compare terms, units, defaults, boundaries and lifecycle across requirements, docs and implementation; matching words are not matching semantics.
 - Run proportionate diagnostics, tests or minimal reproductions and connect their full output to the claim.
-- Tests support the cases they exercise, not the completeness of the contract or the safety of untested paths.
+- Tests support the cases they exercise, not the completeness of the contract or the safety of untested paths. If you cannot state what the current checks would miss, treat the change as needing a real review or an explicit coverage gap rather than a quick approval.
 - Treat changed documentation and Quickstart examples as executable claims. A passing internal test does not validate a public journey with hidden setup.
 - Try the strongest realistic counterexample before accepting a finding or verdict. State material residual uncertainty; neither author confidence nor reviewer consensus substitutes for acceptance evidence.
 
