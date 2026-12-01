@@ -98,6 +98,11 @@ Run the reverse test at the same time. Determine whether legacy technology, fixe
 
 Translate the supported result into cash-flow duration, incremental reinvestment returns and competitive fade. Do not add a separate “incumbent” or “moat” multiple premium on top of cash flows that already assume protected margins and long duration. State the observable customer, channel, unit-economic or capital-allocation change that would shorten the advantage period, and keep operating durability separate from whether today's price offers an attractive return.
 
+For fast-moving technology cycles, sharpen the incumbent test with three checks:
+- **Commercialization lag vs. capability deficit (anti-short-window extrapolation):** distinguish a 2–4 quarter product or benchmark lag driven by legacy-franchise caution from a true deficit in foundational R&D, engineering or talent. Do not extrapolate a few quarters of benchmark lead or lag into a 10-year terminal industry structure; symmetrically, test whether a benchmark lead actually converts into real-world workflow retention and paid monetization.
+- **Dynamic moat (moat-renewal engine):** beyond defending a static product moat, evaluate the organization's repeatable ability to build the *next* moat across technology shifts (foundational R&D/talent bench, self-funded cash engine, capital endurance and execution speed), anchored in dated historical renewals rather than narrative claims.
+- **Full-stack compounding vs. cross-subsidy:** when a vertically integrated stack (e.g., research, custom silicon, cloud, foundation models and distribution surfaces) carries the thesis, verify whether the layers genuinely compound unit costs, adoption speed and feedback loops—and weigh that directly against legacy-business cannibalization and incremental ROIC on heavy AI/infrastructure capex so cross-subsidy is not mistaken for synergy.
+
 ## Quality Signals And Their Competing Explanations
 
 | Dimension | Concrete evidence to seek | What can imitate quality or hide weakness |
