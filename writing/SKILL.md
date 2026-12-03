@@ -33,7 +33,7 @@ description: 当文本本身是主要交付物时，进行中文或英文写作�
 |---|---|
 | 推断跳跃、概念漂移或反证处理 | [论证](references/reasoning-guide.md) |
 | 技术机制、架构或数据路径 | [技术解释](references/technical-explanation.md) |
-| 多端文档 / 多端交付（Git 单源 → Pages / 钉钉） | [多端交付](references/multi-channel-doc.md) |
+| 多端文档 / 多端交付（Git 单源 → 自包含单文件 HTML / 钉钉） | [多端交付](references/multi-channel-doc.md) |
 | 受众理解、类比边界或主动学习 | [解释与学习](references/explanation-and-learning.md) |
 | 句段衔接或语气 | [文风](references/style-guide.md) |
 | 编辑档位或保护项 | [编辑范围](references/editing-levels.md)；[特殊边界](references/editing-boundaries.md) |
