@@ -25,3 +25,19 @@ python3 scripts/check_semantic_fidelity.py \
 检测到提示为 `review_suggested`，未命中为 `no_findings`；缺少可检查的中文或指定 `--genre fiction|poetry|dialogue|technical` 时为 `not_evaluated`。正常分析退出码均为 0，读取或参数错误另报错。引文、代码、链接目标等受保护区域从形状扫描中排除；减少误伤也留下覆盖缺口。
 
 提示按 `revision-checklist.md` 的语境判断，不要求清零。翻案形状可能是有效纠错，重复可能是有意强调；句长变异系数和连词密度没有通用合格阈值，不能为改善统计量改坏文章。
+
+## 自包含 HTML 打包与离线门禁
+
+交付单文件自包含 HTML（参见 `multi-channel-doc.md`）时，可用 `scripts/self_contained_html.py` 执行本地资源内联、页面字体按篇子集化与零外链校验：
+
+```bash
+# 内联本地 CSS/JS/图片/SVG，裁剪中英文字体并输出自包含单文件 HTML（默认附带 verify）
+python3 scripts/self_contained_html.py bundle build/raw.html \
+  -o dist/report.html \
+  --font "DocSans=/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc:400:normal"
+
+# 对任意构建管线（Quarto / Pandoc / Typst / 自定义脚本）产出的 HTML 做离线纯净度门禁
+python3 scripts/self_contained_html.py verify dist/report.html --require-embedded-fonts
+```
+
+`bundle` 依赖 `fontTools` 裁剪 `.ttf/.otf/.ttc/.woff/.woff2`（安装 `brotli` 时输出 `woff2`，否则回退标准库压缩的 `woff`；`.ttc` 默认优先匹配简体 `SC` 字面，可用 `path.ttc#索引` 显式指定）。`verify` 检查 `img`/`script`/`link`/`video`/`audio`/`source`/`object`/SVG `image` 以及 CSS `@import` 与 `url(...)`，放行 `data:` 与页内 `#fragment`（如 SVG 渐变引用）及普通 `<a href>` 超链接，发现任何外网资源或残留相对路径时返回 `"status": "fail"` 且退出码为 `1`。它只验证静态 DOM/CSS 资源自包含，不替代真实浏览器排版与 JS 运行时交互检查。
