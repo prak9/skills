@@ -40,7 +40,7 @@ Generate and maintain a lightweight `<repo>/docs/feature-map.md` (or `<repo>/ref
 ## Workflow
 
 1. **Audit human-relay friction.** Inspect recent chats/runs to find where humans still relay DevTools/log/UI output or where agents fail to prove changes.
-2. **Design the minimal CLI surface.** Pick the smallest subcommand set that closes the real end-to-end loop using existing repo runtimes (Python/Node/Bash) with zero unnecessary dependencies.
+2. **Do one unit by hand, then design the minimal CLI.** Execute one representative verification flow manually first so the CLI matches observed reality instead of speculation; pick the smallest subcommand set that closes the loop using existing repo runtimes (Python/Node/Bash) with zero unnecessary dependencies.
 3. **Implement and dogfood.** Build the CLI, test `--help`, `--dry-run`, `--json`, and at least one intentional failure path to confirm the error guides recovery.
 4. **Generate/refresh the Feature Map.** Scan routes, entry points, and tests; verify every listed command actually runs and note blind spots.
 5. **Define maintenance & spot-check loop.** Update the Feature Map and CLI in the same PR when flows change, and use periodic spot-checks of autonomous runs to harden recurring gaps.

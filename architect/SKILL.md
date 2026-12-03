@@ -5,7 +5,7 @@ description: Design system boundaries, data structures, and public interfaces th
 
 # Architect
 
-Spend human and senior-agent judgment on boundaries, data structures, and interfaces—not on verbose upfront implementation plans. Trace every system the change touches, sketch competing shapes before writing code, pick the shape where **each piece of state has one owner, each task has one way to do it, and callers need to know least**, and scrap the sketch immediately if implementation evidence disproves it.
+Spend human and senior-agent judgment on boundaries, data structures, and interfaces—not on verbose upfront implementation plans. Trace every system the change touches, sketch competing shapes before writing code, pick the shape where **each piece of state has one owner, each task has one way to do it, and callers need to know least**, and scrap the sketch immediately if implementation evidence disproves it. Design key operations to be **idempotent** (safe to run twice or resume after a mid-flight crash), and **separate before serializing shared state** (if concurrent actors do not truly need the same mutable object, give each its own; if they do, enforce a single writer in the structure).
 
 ## Scope Gate
 

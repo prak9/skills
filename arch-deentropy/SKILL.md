@@ -27,7 +27,7 @@ description: 对整个代码库或核心子系统进行系统性的架构降熵�
 4. **High Cohesion, Low Coupling**：每个模块职责、所有权与依赖方向清晰；消除循环依赖、隐式耦合、跨层访问与共享可变状态。
 5. **Locality of Change**：修改一个业务概念时尽可能只改一个逻辑位置，消除单需求联动大量无关文件的散弹式修改。
 6. **Deletion over Accumulation**：优先删减不必要的复杂性；新标准实现落地后必须清退旧实现。
-7. **Enforceable Architecture**：把已确立的架构规范固化为机器可执行的约束（类型系统、Lint、AST 检查、契约测试、CI 门禁；历史存量广时对新增/变更代码启用 ratchet 门禁），防止后续开发重新引入已消除的混乱。
+7. **Enforceable Architecture**：把已确立的架构规范固化为机器可执行的约束（类型系统、Lint、AST 检查、契约测试、CI 门禁；历史存量广时对新增/变更代码启用 ratchet 门禁），防止后续开发重新引入已消除的混乱。必要时引入定量质量门禁：**复杂度×覆盖率风险（CRAP < 10）**、**AST 结构重复度（≥ 0.8 消除）**与**变异测试（消灭存活变异体、删除死代码）**。
 
 ## Two-Phase Execution Workflow
 

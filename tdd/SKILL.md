@@ -22,10 +22,12 @@ Do not force a test when it would be impractical. If the available test would re
 
 Use the closest executable regression check instead: a targeted script, manual reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
 
-**Prefer no new test over a bad test.** A bad test mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, or would be deleted immediately after proving the fix.
+**Prefer no new test over a bad test.** A bad test mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, would still pass if the function returned nothing, or would be deleted immediately after proving the fix.
 
 ## Guardrails
 
+- Test behavior the way a user/caller observes it, not internal implementation details.
+- For high-value or subtle logic, use **mutation checks** (e.g., mutating a branch/condition or running a mutation tester) to prove assertions actually **kill surviving mutants** rather than inflating line coverage; delete genuinely unreachable dead code.
 - Do not change tests merely to match a wrong implementation.
 - Do not weaken existing assertions unless expected behavior genuinely changed and the reason is clear.
 - Keep the regression test focused on the bug; avoid broad fixture churn or unrelated coverage expansion.
