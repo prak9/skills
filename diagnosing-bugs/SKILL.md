@@ -7,7 +7,7 @@ description: Structured 6-phase diagnosis loop for hard bugs and performance reg
 
 A six-phase discipline for hard bugs and performance regressions. Skip phases only when explicitly justified. Read `GLOSSARY.md` and local ADRs first if they exist.
 
-**Redact secrets first:** whenever showing commands, outputs, or captured artifacts, replace every secret with `<REDACTED>` and run loops against env vars rather than inline credentials.
+**Redact secrets & keep stdout lean:** whenever showing commands, outputs, or captured artifacts, replace every secret with `<REDACTED>` and run loops against env vars rather than inline credentials. Redirect verbose command or trace logs to scratch files and quote only the signal lines into context.
 
 ## Phase 1: Build A Tight Feedback Loop
 

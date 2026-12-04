@@ -29,7 +29,7 @@ Wrap repetitive operational and verification steps into one small repo-local CLI
 3. **Progressive disclosure via subcommands** — group capabilities logically (`auth`, `seed`, `run`, `profile`, `inspect`) instead of one flag-soup entrypoint.
 4. **Self-correcting error messages** — on failure, print the concrete cause AND the exact next command or fix the agent should run.
 5. **Rich `--help`** — concise examples and expected outputs right in CLI help so agents self-discover without reading source.
-6. **Machine-readable output (`--json`)** — stable structured stdout for assertions and parsing, keeping diagnostics on stderr.
+6. **Machine-readable output (`--json`) & log redirection** — stable structured stdout for assertions and parsing; redirect verbose build/test/trace logs to files and return a compact summary + file path so raw stdout never floods context.
 
 ### 2. Feature Map (Materialized Repo Memory)
 Generate and maintain a lightweight `<repo>/docs/feature-map.md` (or `<repo>/references/features/` for large apps) mapping:
