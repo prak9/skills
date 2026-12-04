@@ -69,7 +69,7 @@ Distinguish **Required** corrections from **Optional / Consider**, **Nit** and *
 
 ## Deliver the judgment
 
-Lead with findings ordered by severity. Each needs a specific title, narrow file/line location, trigger, consequence, supporting evidence and smallest safe fix direction. Use only enough structure to make it actionable; do not implement a proposed fix unless asked.
+Lead with findings ordered by severity. Each needs a specific title, narrow file/line location, trigger, consequence, supporting evidence and smallest safe fix direction. Use only enough structure to make it actionable; do not implement a proposed fix unless asked. When an originating issue or spec is supplied for a substantial change, keep **Spec conformance** (missing requirements, unrequested scope creep, misimplemented behavior) visibly separated from **Standards & code health** (repo conventions and structural smells) so passing one axis never masks failing the other.
 
 Add only relevant assumptions, decisive test results, unreviewed scope or residual risks. Include a system explanation when requested, and label nonblocking comments explicitly. A review with no qualifying findings should say so plainly, not manufacture criticism.
 

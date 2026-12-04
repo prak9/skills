@@ -11,12 +11,12 @@ Do not force a test when it would be impractical. If the available test would re
 
 ## Workflow
 
-1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
-2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
-3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. Encode intended behavior—do not mirror the current implementation.
+1. **Understand the bug or behavior & read domain language.** Check `GLOSSARY.md` and local ADRs if present so test names match domain vocabulary. Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
+2. **Agree the public seam first.** Pick the narrowest public boundary (seam) where behavior is observable without reaching into internals. State the proposed seam with a one-line note on **what it catches and what it misses** before writing tests. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
+3. **Write one failing test (vertical tracer-bullet slice).** Add one focused test that encodes intended behavior from an independent oracle (known-good literal, worked example, or spec)—never horizontal-slice by writing all tests upfront before any implementation.
 4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing production code.
-5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
-6. **Rerun the regression test.** Confirm the test now passes alongside nearby checks.
+5. **Implement the minimal change.** Make the smallest production change that turns that single test green while preserving nearby contracts.
+6. **Rerun and repeat.** Confirm the test passes alongside nearby checks, then move to the next vertical slice. Keep broad structural refactoring separate from the red → green cycle.
 
 ## If A Failing Test Is Impractical
 

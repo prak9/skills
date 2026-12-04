@@ -14,10 +14,11 @@ Use for `/architect`, `"architect this"`, `"design this"`, or non-trivial work (
 ## Five-Step Closed Loop
 
 ### 1. Ground The Problem
-Trace every system the change touches before sketching (use `$how` for unfamiliar subsystems, and check `git log`/docs for historical *why*). Summarize:
+Trace every system the change touches before sketching (use `$how` for unfamiliar subsystems, read `GLOSSARY.md` / local ADRs if present, and check `git log`/docs for historical *why*). Summarize:
 - What job this boundary owns and what it explicitly does NOT own;
 - Existing callers, state owners, data flow, failure modes, and non-negotiable constraints;
 - Open unknowns best settled by a tiny throwaway prototype instead of guessing.
+- **Domain glossary & sparing ADRs:** when a fuzzy domain term is sharpened, record it inline in `GLOSSARY.md` (terms only—no implementation details). Write an ADR only when all three hold: **hard to reverse**, **surprising without context**, and **result of a real trade-off**.
 
 ### 2. Sketch Competing Shapes (2-Sketch Default / Arena for Large or Contested Designs)
 Do not accept the first shape by default. Each candidate package contains **only** the contract layer (caller sketch, core data structures/types, public signatures, error semantics, and a short rationale naming alternatives considered and rejected—no full implementation).

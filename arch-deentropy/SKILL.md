@@ -33,7 +33,7 @@ description: 对整个代码库或核心子系统进行系统性的架构降熵�
 
 ### Phase 1: 全库测绘与基线建立
 
-在修改任何代码之前，先理解代码库的真实业务、架构、历史决策、模块关系、技术栈、现有测试与生产约束，建立轻量但完整的基线资产（具体 12 个治理域清单与持久化文件格式见 [references/audit-domains-and-artifacts.md](references/audit-domains-and-artifacts.md)）：
+在修改任何代码之前，先理解代码库的真实业务、架构、历史决策（先读 `GLOSSARY.md` 与相关 ADR，仅在真实摩擦足够大时才提议重开 ADR）、模块关系、技术栈、现有测试与生产约束；**按 YAGNI 先用 `git log --oneline` 定位近期高频变更热点（hot spots）**，优先从变更最密集区域建立基线资产（具体 12 个治理域清单与持久化文件格式见 [references/audit-domains-and-artifacts.md](references/audit-domains-and-artifacts.md)）：
 
 - **架构与依赖地图**：模块边界、依赖方向、循环依赖与跨层访问热点。
 - **状态所有权地图**：全局/共享/持久状态及其唯一写入与读取边界。

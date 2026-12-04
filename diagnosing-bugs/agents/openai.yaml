@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagnosing Bugs (6-Phase Feedback Loop)"
+  short_description: "Debug hard, intermittent, or performance bugs via a tight red-capable repro loop, minimisation, ranked falsifiable hypotheses, and seam-level regression tests"
+  default_prompt: "Use $diagnosing-bugs to build a fast red-capable reproduction loop first, minimise it, rank 3–5 falsifiable hypotheses, verify the root cause, and lock down a regression test."

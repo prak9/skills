@@ -45,3 +45,4 @@ Every completed task requires:
 1. **Evidence before summary:** lead the completion report with the exact verification commands executed and raw evidence pointers (test output, log, trace, diff, screenshot) *before* narrative prose so the reviewer is not anchored by fluent summary text.
 2. **Decisions made without asking:** list any defaults chosen, scope trims, or conflicting-requirement interpretations resolved autonomously during execution.
 3. **Not checked / residual risk:** explicitly state what the passing checks did *not* prove, unverified behavior, remaining work, and completion date.
+4. **Lightweight cross-session handoff (when switching chats without a Full plan):** write a brief handoff note to `${TMPDIR:-/tmp}/handoff-<slug>.md` (never polluting the workspace) using **context pointers** to existing specs/ADRs/issues/commits instead of duplicating them, redact all secrets/PII, and include a **Suggested Skills** line for the next agent.
