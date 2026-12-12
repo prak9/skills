@@ -86,6 +86,8 @@ Policy-backed demand can unlock a real learning loop—orders create use, use re
 
 Economic interdependence raises the cost of conflict but does not rule it out. It can preserve trade or induce rerouting while legal ownership, sanctions, currency conversion and cash repatriation deteriorate. For geopolitical claims, map the company's exposed markets, critical inputs, legal rights and realistic substitutes; distinguish operating globalization from investor-rights globalization, then distinguish effects on volume, cost, capital access and asset ownership. Do not turn a costly policy outcome into an impossible one.
 
+When central-bank policy, interest rates, credit creation or system liquidity materially shape demand, refinancing or valuation multiples, underwrite **direction and marginal rate-of-change (liquidity/credit impulse) over static current levels**. High but peaking/easing tightening differs fundamentally from low but accelerating tightening: trace how the marginal liquidity direction alters customer financing, issuer debt/rollover capacity, discount-rate pressure and sector risk appetite, while never using a favorable liquidity tailwind to excuse negative economic profit or broken unit economics.
+
 ## Audit Stocks, Flows And Causality
 
 Classify every load-bearing macro number:
