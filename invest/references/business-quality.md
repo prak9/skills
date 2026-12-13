@@ -4,7 +4,7 @@ Use for fundamental company research and business-quality questions, not a manda
 
 ## Map The Material System Before Narrowing
 
-Follow one representative customer transaction from need to choice, purchase, delivery, renewal and collected cash. Distinguish user, decision-maker and payer; product, charging unit, contract duration, discounts, refunds and service obligations. Then identify material segments or customer cohorts that break that example. A company description or revenue-segment list is not this map.
+Follow one representative customer transaction from need to choice, purchase, delivery, renewal and collected cash—for multi-party, closed-loop or take-rate-plus-credit models, anchor this with a concrete unit-transaction walkthrough (e.g., `$100` of customer spend showing who pays, who captures fees or spread, and who bears default/service cost). Distinguish user, decision-maker and payer; product, charging unit, contract duration, discounts, refunds and service obligations. Then identify material segments or customer cohorts that break that example. A company description or revenue-segment list is not this map.
 
 For each load-bearing value engine, answer four separate questions:
 
@@ -19,7 +19,7 @@ For an ownership-based thesis, use a whole-business counterfactual: without rely
 
 ## Reconstruct Sustainable Earning Power
 
-Write the operating equation in the units that management and customers actually transact. Depending on the business, this may be customers × usage × realized price, units × price, GMV × net take rate, stores × sales per store, capacity × utilization × spread, or earning assets × net yield minus losses. Split materially different segments or cohorts; consolidated revenue growth can hide a shrinking core, acquisitions or mix. Financial institutions use funding, underwriting, losses and required capital rather than an industrial free-cash-flow formula.
+Write the operating equation in the units that management and customers actually transact. Depending on the business, this may be customers × usage × realized price, units × price, GMV × net take rate, stores × sales per store, capacity × utilization × spread, or earning assets × net yield minus losses. Split materially different segments or cohorts; consolidated revenue growth can hide a shrinking core, acquisitions or mix. Financial institutions and payment/credit hybrids use funding, underwriting, cycle-normalized credit losses and required regulatory capital (`distributable owner capital = common profit − capital retained for RWA/loan growth`) rather than an industrial free-cash-flow formula, and peer comparisons must explicitly separate capital-light fee/network tollbooths from balance-sheet credit-risk bearers in a compact role-comparison table before comparing ROE or P/E multiples.
 
 Bridge the economic unit to owner cash:
 
@@ -112,7 +112,7 @@ For fast-moving technology cycles, sharpen the incumbent test with three checks:
 |---|---|---|
 | Customer need and value | Actual workflow, avoided cost or added revenue, purchase frequency, usage, renewal, reasons for wins/losses and substitutes including doing nothing | Demonstrations, subsidized trials, engagement without willingness to pay, buyer/user mismatch |
 | Demand durability | Comparable customer/product cohorts, repeat purchases, gross retention, volume versus price/mix, cancellations and backlog conversion | Acquisitions, channel loading, discounts, a temporary cycle, expansion revenue masking customer losses |
-| Pricing and competition | Realized net prices after rebates, retention/volume after price changes, competitive bids, switching effort, measurable cost/service advantage | List-price increases, inflation, scarcity rents, lock-in without customer value; high margins alone do not identify a moat |
+| Pricing and competition | Realized net prices after rebates, retention/volume after price changes, net fee/spend spread after rewards/perks/fulfillment costs (especially across newer demographic cohorts), competitive bids, switching effort, measurable cost/service advantage | List-price or card-fee increases eaten by reward/lounge/marketing arms races, inflation, scarcity rents, lock-in without customer value; high margins alone do not identify a moat |
 | Distribution and concentration | Acquisition channel economics, renewal versus new-customer effort, direct/customer access, dependence on a platform, distributor or large buyer | A cheap channel that another party controls, one anchor customer, pooled averages masking costly new cohorts |
 | Unit economics and scalability | Contribution after delivery, support, incentives and acquisition; cohort payback, utilization, service quality and incremental operating costs | Gross margin excluding necessary costs, favorable mix, deferred support/maintenance, utilization at a cyclical peak |
 | Cash and accounting quality | Earnings-to-cash bridge, receivables/collections, inventory, refunds, deferred revenue, cash taxes, maintenance capex and SBC/dilution | Customer prepayments, delayed supplier payments, factoring, capitalized costs, one-off releases or buybacks masking issuance |
