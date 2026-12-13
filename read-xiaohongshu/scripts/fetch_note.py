@@ -31,7 +31,7 @@ MOBILE_USER_AGENT = (
 MAX_HTML_BYTES = 20 * 1024 * 1024
 MAX_IMAGE_BYTES = 40 * 1024 * 1024
 MAX_IMAGES = 30
-NOTE_HOSTS = ("xiaohongshu.com", "xhslink.cn")
+NOTE_HOSTS = ("xiaohongshu.com", "xhslink.cn", "xhslink.com")
 IMAGE_HOSTS = ("xiaohongshu.com", "xhscdn.com")
 URL_RE = re.compile(r"https?://[^\s<>\"'，。！？；、]+", re.IGNORECASE)
 NOTE_ID_RE = re.compile(r"/(?:explore|discovery/item)/([0-9a-f]{16,32})(?:/|$)", re.IGNORECASE)
@@ -99,7 +99,7 @@ def extract_source_url(source: str) -> str:
     url = match.group(0).rstrip(")]}>.,;:!?，。！？；、")
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme not in {"http", "https"} or not host_matches(parsed.hostname, NOTE_HOSTS):
-        raise FetchError("Only xhslink.cn and xiaohongshu.com note URLs are supported", 2)
+        raise FetchError("Only xhslink.cn, xhslink.com and xiaohongshu.com note URLs are supported", 2)
     validate_request_url(url, NOTE_HOSTS)
     return url
 

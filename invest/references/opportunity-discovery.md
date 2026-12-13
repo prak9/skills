@@ -12,6 +12,10 @@ Histories, biographies, science, psychology and ordinary observations can also g
 
 Attention and ownership concentration can make neglected areas more worth searching, but do not prove that capital was mechanically removed from them or that they are underpriced. A crowded asset can remain attractive and a lonely one can deserve its price. Treat low coverage, forced mandates and narrative concentration as candidate-generation clues; establish mispricing only through business economics, current price requirements and evidence about why the gap can persist or close.
 
+## Top-Down Inflection And Best-Carrier Selection
+
+Alongside bottom-up anomaly triage, candidate search may work top-down when a macro liquidity/policy impulse, regulatory shift or technology bottleneck creates a **12–18 month forward industry supply-demand or profit-pool inflection**. Trace `marginal impulse or structural change -> 12–18 month industry bottleneck/profit-pool expansion -> candidate issuers -> cross-issuer comparison`, and **concentrate research on the 1–2 best carriers rather than buying a basket of mediocre followers**. Rank carriers on balance-sheet cleanliness, incremental profit retention/operating leverage to the inflection, per-share capture without dilution, offered net payoff odds (`G/L`) at current quotes, and early operating-revision or relative-strength confirmation—rejecting laggards that look optically cheaper on rear-view multiples while lacking the bottleneck or balance-sheet durability. A favorable top-down theme never waives company-level valuation and falsifier underwriting.
+
 ## Triage An Apparent Anomaly Before Deep Research
 
 When a quoted company appears unusually cheap, use approximate same-basis arithmetic to decide whether it deserves deeper work. Decompose book value into realizable liquid assets, operating assets and claims ahead of common equity; normalize seasonal working capital against comparable periods; and compare unlevered operating earnings with the capital actually required to run the business. Then ask what adverse outcome the quote already appears to require and why investors may rationally avoid the security.

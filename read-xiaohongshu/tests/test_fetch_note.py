@@ -140,11 +140,19 @@ class RedirectTests(unittest.TestCase):
 
     def test_allowed_redirect_rechecks_each_hop(self):
         handler = self.handler(fetch.build_opener(None))
-        request = urllib.request.Request("https://xhslink.cn/share")
-        redirected = handler.redirect_request(request, None, 302, "Found", {}, NOTE_URL)
-        self.assertEqual(NOTE_URL, redirected.full_url)
+        for short_url in ("https://xhslink.cn/share", "https://xhslink.com/o/example"):
+            with self.subTest(short_url=short_url):
+                self.assertEqual(
+                    short_url,
+                    fetch.extract_source_url(f"标题 {short_url} 复制口令，打开【小红书】即可畅读全文。"),
+                )
+                request = urllib.request.Request(short_url)
+                redirected = handler.redirect_request(request, None, 302, "Found", {}, NOTE_URL)
+                self.assertEqual(NOTE_URL, redirected.full_url)
+                with self.assertRaises(fetch.FetchError):
+                    handler.redirect_request(redirected, None, 302, "Found", {}, "https://example.com/private")
         with self.assertRaises(fetch.FetchError):
-            handler.redirect_request(redirected, None, 302, "Found", {}, "https://example.com/private")
+            fetch.extract_source_url("https://evilxhslink.com/o/example")
 
     def test_image_redirects_keep_cdn_boundary_and_no_cookie_leak(self):
         opener = fetch.build_opener(None)
