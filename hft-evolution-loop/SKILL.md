@@ -5,7 +5,7 @@ description: 在 py 高频期货项目中启动、恢复和推进基于 result.p
 
 # HFT 离线沙盒自进化循环 (`hft-evolution-loop`)
 
-驱动 `/home/x/py` 中“观测 `result.py` 失效 → 隔离沙盒提案与修改 → 四级漏斗验证 → 进化树沉淀”的闭环执行。
+驱动 `py` 项目根目录（`<py-root>`）中“观测 `result.py` 失效 → 隔离沙盒提案与修改 → 四级漏斗验证 → 进化树沉淀”的闭环执行。
 
 ## 硬约束（不可逾越）
 
@@ -21,10 +21,10 @@ description: 在 py 高频期货项目中启动、恢复和推进基于 result.p
 先运行内置引导脚本（自动刷新 `daily_metrics_ledger.csv` + `failure_slices.jsonl`，若进化树不存在则初始化，已存在则续接）：
 
 ```bash
-python3 /data/code/skills/hft-evolution-loop/scripts/bootstrap_loop.py \
-  --py-root /home/x/py \
-  --artifacts-dir /home/x/www/results/202611/artifacts \
-  --campaign-dir /home/x/py/docs/research/evolution/t2-core6-20261120 \
+python3 /path/to/skills/hft-evolution-loop/scripts/bootstrap_loop.py \
+  --py-root /path/to/py \
+  --artifacts-dir /path/to/results/202611/artifacts \
+  --campaign-dir /path/to/py/docs/research/evolution/t2-core6-20261120 \
   --root-account dce_t2 \
   --symbols eb,eg,pp,l,y,pg \
   --max-nodes 10 --max-depth 3
@@ -32,7 +32,7 @@ python3 /data/code/skills/hft-evolution-loop/scripts/bootstrap_loop.py \
 核对输出的剩余预算、Top 失效切片与 `negative_index.jsonl` 历史死路；若预算耗尽或无有效非执行类失效切片，直接停下汇报。
 
 ### Step 2：立题并登记进化树节点
-从 Top 失效切片提出**可证伪假设**、竞争解释与 `falsifier`，在 `/home/x/py` 中调用 `exp/evolution_tree.py:add_node` 登记节点 `N-00k`（声明 `parent_id`、`branch_type`、`editable_surface`、`touched_files`）。若返回 `INVALID_SANDBOX`，立即放弃该方案并换路线。
+从 Top 失效切片提出**可证伪假设**、竞争解释与 `falsifier`，在 `<py-root>` 中调用 `exp/evolution_tree.py:add_node` 登记节点 `N-00k`（声明 `parent_id`、`branch_type`、`editable_surface`、`touched_files`）。若返回 `INVALID_SANDBOX`，立即放弃该方案并换路线。
 
 ### Step 3：隔离沙盒改动与自检
 使用 `exp/sandbox_guard.py:create_sandbox_worktree` 在独立 `git worktree` 中完成改动，运行 `check_git_worktree_diff` 确认零越界，并为改动补齐 `pytest` 单测且跑绿。

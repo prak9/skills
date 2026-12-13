@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -109,7 +110,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description="Bootstrap or resume an hft-evolution-loop campaign and print readiness briefing."
     )
-    p.add_argument("--py-root", default="/home/x/py", help="Path to py repository root")
+    p.add_argument(
+        "--py-root",
+        default=os.environ.get("PY_ROOT", "."),
+        help="Path to py repository root (defaults to $PY_ROOT or current working directory)",
+    )
     p.add_argument(
         "--artifacts-dir",
         action="append",

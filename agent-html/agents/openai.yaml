@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent HTML"
+  short_description: "零构建、零外部 CDN 的单文件交互式 HTML 报告与看板生成规范"
+  default_prompt: "使用 $agent-html 先做 HTML 价值研判，再按母版与组件规范生成零外部依赖、支持暗黑模式的单文件 HTML 页面并完成校验。"
