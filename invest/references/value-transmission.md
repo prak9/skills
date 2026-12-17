@@ -76,7 +76,7 @@ For a material policy claim, identify:
 - the protected beneficiary or right—consumer access, delivery, employment, financial stability, strategic capacity, company solvency or common shareholders;
 - the instrument and transmission path;
 - who pays through lower price, margin, return, taxes, dilution or restricted choice;
-- timing, implementation uncertainty and plausible competing objectives.
+- timing, implementation uncertainty, plausible competing objectives, and the **cross-asset market pain threshold** that constrains escalation.
 
 Support can improve one constraint while imposing another. A strategically important industry may gain financing and lose pricing power; protection of customers or the financial system need not protect incumbent equity. Treat “target” and “cost” as questions that can coexist, not permanent labels. Policy importance is neither a bailout promise nor a valuation premium.
 
@@ -86,7 +86,7 @@ Policy-backed demand can unlock a real learning loop—orders create use, use re
 
 Economic interdependence raises the cost of conflict but does not rule it out. It can preserve trade or induce rerouting while legal ownership, sanctions, currency conversion and cash repatriation deteriorate. For geopolitical claims, map the company's exposed markets, critical inputs, legal rights and realistic substitutes; distinguish operating globalization from investor-rights globalization, then distinguish effects on volume, cost, capital access and asset ownership. Do not turn a costly policy outcome into an impossible one.
 
-When central-bank policy, interest rates, credit creation or system liquidity materially shape demand, refinancing or valuation multiples, underwrite **direction and marginal rate-of-change (liquidity/credit impulse) over static current levels**. High but peaking/easing tightening differs fundamentally from low but accelerating tightening: trace how the marginal liquidity direction alters customer financing, issuer debt/rollover capacity, discount-rate pressure and sector risk appetite, while never using a favorable liquidity tailwind to excuse negative economic profit or broken unit economics.
+When central-bank policy, interest rates, credit creation or system liquidity materially shape demand, refinancing or valuation multiples, underwrite **direction and marginal rate-of-change (liquidity/credit impulse) over static current levels**, and treat discretionary tariff, fiscal, sanction or regulatory escalation as an **endogenous reaction function bounded by bond-market and funding stability**. High but peaking/easing tightening differs fundamentally from low but accelerating tightening, just as aggressive policy rhetoric near a sovereign-yield, basis-trade, FX or credit-spread stress threshold (forcing pauses or backstops) differs from escalation launched with slack yields and ample funding room: trace how both marginal liquidity direction and policy-constraint proximity alter customer financing, issuer debt/rollover capacity, discount-rate pressure and sector risk appetite, while never using a favorable liquidity tailwind or expected policy put to excuse negative economic profit or broken unit economics.
 
 ## Audit Stocks, Flows And Causality
 
