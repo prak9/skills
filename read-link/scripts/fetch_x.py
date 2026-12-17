@@ -130,6 +130,84 @@ def media_inventory(post: dict, article: dict) -> list[dict]:
     return items
 
 
+def parse_entity_map(raw: object) -> dict[str, dict]:
+    if isinstance(raw, dict):
+        return {str(k): v for k, v in raw.items() if isinstance(v, dict)}
+    if isinstance(raw, list):
+        return {str(item["key"]): item["value"] for item in raw
+                if isinstance(item, dict) and "key" in item and isinstance(item.get("value"), dict)}
+    return {}
+
+
+def apply_inline_links(text: str, ranges: object, entities: dict[str, dict]) -> tuple[str, bool]:
+    if not isinstance(ranges, list) or not ranges or not entities:
+        return text, True
+    u16 = text.encode("utf-16-le")
+    total = len(u16) // 2
+    edits: list[tuple[int, int, str]] = []
+    for item in ranges:
+        if not isinstance(item, dict):
+            continue
+        ent = entities.get(str(item.get("key")))
+        if not ent or ent.get("type") != "LINK":
+            continue
+        data = ent.get("data") if isinstance(ent.get("data"), dict) else {}
+        url = data.get("url").strip() if isinstance(data.get("url"), str) else ""
+        offset, length = item.get("offset"), item.get("length")
+        if not url or not isinstance(offset, int) or not isinstance(length, int):
+            continue
+        if offset < 0 or length <= 0 or offset + length > total:
+            return text, False
+        edits.append((offset, offset + length, url))
+    if not edits:
+        return text, True
+    edits.sort()
+    if any(edits[i][1] > edits[i + 1][0] for i in range(len(edits) - 1)):
+        return text, False
+    try:
+        for start, end, url in reversed(edits):
+            anchor = u16[start * 2:end * 2].decode("utf-16-le")
+            if url not in anchor:
+                u16 = u16[:start * 2] + f"[{anchor}]({url})".encode("utf-16-le") + u16[end * 2:]
+        return u16.decode("utf-16-le"), True
+    except UnicodeDecodeError:
+        return text, False
+
+
+def resolve_atomic_media(index: int, block: dict, entities: dict[str, dict],
+                         media_by_id: dict[str, dict]) -> str | None:
+    ranges = block.get("entityRanges")
+    if not isinstance(ranges, list) or not ranges:
+        return None
+    matched: list[tuple[dict, str, str]] = []
+    for item in ranges:
+        if not isinstance(item, dict) or "key" not in item:
+            return None
+        ent = entities.get(str(item["key"]))
+        data = ent.get("data") if isinstance(ent, dict) and ent.get("type") == "MEDIA" else None
+        media_items = data.get("mediaItems") if isinstance(data, dict) else None
+        if not isinstance(media_items, list) or not media_items:
+            return None
+        caption = data.get("caption").strip() if isinstance(data.get("caption"), str) else ""
+        for mi in media_items:
+            mid = str(mi.get("mediaId")) if isinstance(mi, dict) and mi.get("mediaId") is not None else ""
+            target = media_by_id.get(mid)
+            if not target or target.get("type") not in ("photo", "image") or not target.get("url"):
+                return None
+            matched.append((target, mid, caption))
+    markers = []
+    order_tag = f"block:{index}"
+    for target, mid, caption in matched:
+        if target["reading_order"] == "unverified":
+            target["reading_order"] = order_tag
+        elif order_tag not in target["reading_order"].split(","):
+            target["reading_order"] = f"{target['reading_order']},{order_tag}"
+        if caption and "caption" not in target:
+            target["caption"] = caption
+        markers.append(f"[Media index={target['index']} media_id={mid}{f': {caption}' if caption else ''}]")
+    return "\n".join(markers)
+
+
 def extract(data: dict, source: str) -> dict:
     canonical, post_id = parse_url(source)
     if not isinstance(data, dict) or data.get("code") != 200:
@@ -144,6 +222,12 @@ def extract(data: dict, source: str) -> dict:
         raise FetchError("Unsupported article schema")
     content = article.get("content") or {}
     blocks = content.get("blocks") if isinstance(content, dict) else None
+    media = media_inventory(post, article)
+    entities = parse_entity_map(content.get("entityMap") if isinstance(content, dict) else None)
+    article_media_by_id = {
+        str(item["media_id"]): item for item in media
+        if item.get("role") == "article_inventory" and item.get("media_id") is not None
+    }
     gaps = []
     text = post.get("text") if isinstance(post.get("text"), str) else ""
     basis = "post_text"
@@ -155,9 +239,22 @@ def extract(data: dict, source: str) -> dict:
                 if not isinstance(block, dict) or not isinstance(block.get("text"), str):
                     gaps.append(f"malformed_block:{index}")
                     continue
-                parts.append(block["text"])
-                if block.get("type") not in TEXT_BLOCKS:
-                    gaps.append(f"unresolved_block:{index}:{block.get('type')}")
+                btype = block.get("type")
+                if btype in TEXT_BLOCKS:
+                    rendered, ok = apply_inline_links(block["text"], block.get("entityRanges"), entities)
+                    if not ok:
+                        gaps.append(f"malformed_entity_range:{index}")
+                    parts.append(rendered)
+                elif btype == "atomic":
+                    marker = resolve_atomic_media(index, block, entities, article_media_by_id)
+                    if marker is not None:
+                        parts.append(marker)
+                    else:
+                        parts.append(block["text"])
+                        gaps.append(f"unresolved_block:{index}:{btype}")
+                else:
+                    parts.append(block["text"])
+                    gaps.append(f"unresolved_block:{index}:{btype}")
             text = "\n\n".join(parts)
             basis = "article_blocks"
             coverage = "partial" if gaps else "provider_payload" if text.strip() else "missing"
@@ -178,7 +275,7 @@ def extract(data: dict, source: str) -> dict:
         "text_coverage": coverage, "source_completeness": "unverified",
         "block_count": len(blocks) if isinstance(blocks, list) else 0,
         "blocks": blocks, "article_entities": content.get("entityMap") if isinstance(content, dict) else None,
-        "gaps": gaps, "media": media_inventory(post, article),
+        "gaps": gaps, "media": media,
         "quote": post.get("quote"), "replying_to": post.get("replying_to"),
         "replying_to_status": post.get("replying_to_status"),
         "thread": "not_fetched", "ocr": "not_performed", "transcription": "not_performed",

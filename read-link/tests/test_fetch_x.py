@@ -89,6 +89,65 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(["article_cover", "article_inventory"], [m["role"] for m in result["media"]])
         self.assertEqual("unverified", result["media"][1]["reading_order"])
 
+    def test_article_entity_map_resolves_inline_media_order_and_links_utf16(self):
+        article = {
+            "title": "Charts and Links",
+            "cover_media": {"media_id": "100", "media_info": {
+                "original_img_url": "https://pbs.twimg.com/media/cover.jpg"}},
+            "media_entities": [
+                {"media_id": "202", "media_info": {"original_img_url": "https://pbs.twimg.com/media/second.png"}},
+                {"media_id": "201", "media_info": {"original_img_url": "https://pbs.twimg.com/media/first.png"}},
+                {"media_id": "299", "media_info": {"original_img_url": "https://pbs.twimg.com/media/unplaced.png"}},
+            ],
+            "content": {
+                "blocks": [
+                    {"type": "unstyled", "text": "🚀 Read report here.", "entityRanges": [
+                        {"key": 10, "offset": 8, "length": 11}]},
+                    {"type": "atomic", "text": " ", "entityRanges": [{"key": 0, "offset": 0, "length": 1}]},
+                    {"type": "atomic", "text": " ", "entityRanges": [{"key": 1, "offset": 0, "length": 1}]},
+                ],
+                "entityMap": [
+                    {"key": "0", "value": {"type": "MEDIA", "data": {
+                        "caption": "First chart", "mediaItems": [{"mediaId": "201"}]}}},
+                    {"key": "1", "value": {"type": "MEDIA", "data": {
+                        "mediaItems": [{"mediaId": "202"}]}}},
+                    {"key": "10", "value": {"type": "LINK", "data": {
+                        "url": "https://example.com/report"}}},
+                ],
+            },
+        }
+        result = fetch.extract(payload(text="", article=article), URL)
+        self.assertEqual("provider_payload", result["text_coverage"])
+        self.assertEqual([], result["gaps"])
+        self.assertIn("🚀 Read [report here](https://example.com/report).", result["text"])
+        self.assertIn("[Media index=3 media_id=201: First chart]", result["text"])
+        self.assertIn("[Media index=2 media_id=202]", result["text"])
+        by_id = {m["media_id"]: m for m in result["media"]}
+        self.assertEqual("block:2", by_id["201"]["reading_order"])
+        self.assertEqual("First chart", by_id["201"]["caption"])
+        self.assertEqual("block:3", by_id["202"]["reading_order"])
+        self.assertEqual("unverified", by_id["299"]["reading_order"])
+
+    def test_atomic_non_photo_or_missing_media_still_fails_closed(self):
+        article = {
+            "media_entities": [
+                {"media_id": "301", "type": "video", "url": "https://video.twimg.com/v.mp4"},
+            ],
+            "content": {
+                "blocks": [
+                    {"type": "atomic", "text": " ", "entityRanges": [{"key": 0, "offset": 0, "length": 1}]},
+                    {"type": "atomic", "text": " ", "entityRanges": [{"key": 1, "offset": 0, "length": 1}]},
+                ],
+                "entityMap": [
+                    {"key": "0", "value": {"type": "MEDIA", "data": {"mediaItems": [{"mediaId": "301"}]}}},
+                    {"key": "1", "value": {"type": "TWEET", "data": {"tweetId": "999"}}},
+                ],
+            },
+        }
+        result = fetch.extract(payload(text="", article=article), URL)
+        self.assertEqual("partial", result["text_coverage"])
+        self.assertEqual(["unresolved_block:1:atomic", "unresolved_block:2:atomic"], result["gaps"])
+
     def test_empty_body_is_not_successful_extraction(self):
         result = fetch.extract(payload(text=""), URL)
         self.assertEqual("missing", result["text_coverage"])
