@@ -72,6 +72,27 @@ class ProseCheckTests(unittest.TestCase):
         categories = {f["category"] for f in self.check(text)["findings"]}
         self.assertTrue({"repeated_sentence", "nominalization", "parallel_shape"} <= categories)
 
+    def test_deslop_shapes_are_advisory_with_exact_offsets_and_boundaries(self):
+        text = (
+            "随着云原生技术的不断发展，很多团队引入了容器编排。\n\n"
+            "缓存减少了回源请求。到这里，我们已经看到了主要优化点。\n\n"
+            "性能瓶颈已经不是 I/O，锁竞争才是。一句话总结：先查锁。\n\n"
+            "- **直接性**：直接陈述事实。\n"
+            "- **节奏**：长短句有变化。\n"
+            "- **密度**：删除无用填充。"
+        )
+        result = self.check(text)
+        self.assertEqual("review_suggested", result["status"])
+        categories = {f["category"] for f in result["findings"]}
+        self.assertTrue({"signpost", "paragraph_wrap_up", "pivot_shape", "bold_lead_list"} <= categories)
+        for finding in result["findings"]:
+            self.assertEqual("advisory", finding["severity"])
+            self.assertEqual(text[finding["start"]:finding["end"]], finding["excerpt"])
+
+    def test_single_sentence_wrap_up_and_short_bold_list_do_not_false_positive(self):
+        text = "这说明接口尚未生效。\n\n- **输入**：订单编号。\n- **输出**：支付状态。"
+        self.assertEqual("no_findings", self.check(text)["status"])
+
     def test_equal_sentence_lengths_are_statistics_not_authorship(self):
         result = self.check("甲方登记。乙方签字。丙方复核。")
         self.assertEqual(3, result["metrics"]["sentence_count"])

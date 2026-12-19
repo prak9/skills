@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Read-only Chinese prose diagnostics; signals are advisory, never an AI detector.
 
-Informed by human-writing 1.1.0. Attribution and MIT permission are retained in
-../references/human-writing-source.md. This implementation deliberately omits
-the upstream hard bans, authorship thresholds and mandatory warning cleanup.
+Informed by human-writing 1.1.0 and deslop-zh. Attribution and MIT permissions
+are retained in ../references/human-writing-source.md and
+../references/writing-sources.md. This implementation deliberately omits
+upstream hard bans, authorship thresholds and mandatory warning cleanup.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ PATTERNS = {
         r"(?:不是|并非)[^。！？!?\n]{0,90}(?:而是|，是)",
         r"(?:不是|并非)[^。！？!?\n]{0,90}[。！？!?]\s*而是",
         r"不在于[^。！？!?\n]{0,90}而在于",
+        r"(?:已经)?不是[^。！？!?\n]{1,40}[，,](?!\s*而是)[^。！？!?\n]{1,40}才是",
         r"与其说[^。！？!?\n]{0,90}(?:倒不如|不如|毋宁)",
         r"以为[^！？!?\n]{0,70}?(?:其实|才发现|才明白)",
         r"(?:表面|看似)[^！？!?\n]{0,70}?(?:实际|实则|其实)",
@@ -31,12 +33,22 @@ PATTERNS = {
         r"进行了[^。，！？!?\n]{0,12}(?:优化|调整|分析|沟通)",
         r"实现了[^。，！？!?\n]{0,18}的(?:提升|增长|转变)",
     ),
-    "signpost": (r"(?:值得注意的是|需要指出的是|从某种意义上说|更微妙的是)",),
+    "signpost": (
+        r"(?:值得注意的是|需要指出的是|从某种意义上说|更微妙的是)",
+        r"(?:随着[^。！？!?\n]{1,24}的(?:不断)?发展|在当今[^。！？!?\n]{1,24}(?:时代|浪潮|背景下)|近年来[，,]?[^。！？!?\n]{1,24}受到了?越来越多的关注)",
+        r"(?:综上所述|总而言之|概括来说|一句话总结|一句话概括|一句话落地)",
+        r"(?:真拆开看|这背后是同一个变化|真正关键的问题是|先问问是不是|你要先明白)",
+        r"上面(?:这些)?讲的是[^。！？!?\n]{0,40}下面(?:我们)?(?:看|来)",
+    ),
 }
+WRAP_UP_START = re.compile(r"^(?:到这里|这说明|可以看出|这本身就是|由此可见|通过以上分析)")
+BOLD_LEAD_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]+\*\*[^*\n]+\*\*[：:。]")
 NOTES = {
     "pivot_shape": "核对是否空设误解来抬高判断；真实纠错、对照与有材料的自我修正可保留。",
     "nominalization": "核对能否直接写行动者与动作；保留有专业含义或特定语气的表达。",
-    "signpost": "核对路标是否帮助理解，还是代替了实际联系；不按词命中自动删除。",
+    "signpost": "核对路标、套话起手或总结标签是否帮助理解，还是代替了实际联系；不按词命中自动删除。",
+    "paragraph_wrap_up": "核对段末是否在解释完机制后又换词重述一遍；若承担独立结论或必要归纳可保留。",
+    "bold_lead_list": "核对连续加粗关键词领起的列表是否把连贯论证切碎成模板清单；术语表或确需扫读的条目可保留。",
     "parallel_shape": "核对同构句是否逐项推进；真实并列、修辞需要和用户指定风格可保留。",
     "repeated_sentence": "核对重复是否承担照应、强调或必要复述；只合并没有作用的重复。",
 }
@@ -130,6 +142,37 @@ def analyze(text: str, genre: str = "prose") -> dict:
                         and len({s[:2] for s in group}) == 1):
                     add("parallel_shape", *sentence.span())
                     break
+
+        para_bounds = []
+        para_start = 0
+        for sep in re.finditer(r"\n[ \t]*\n+", prose):
+            para_bounds.append((para_start, sep.start()))
+            para_start = sep.end()
+        para_bounds.append((para_start, len(prose)))
+        for p_start, p_end in para_bounds:
+            para_sentences = [
+                m for m in re.finditer(r"[^。！？!?\n]+[。！？!?]?", prose[p_start:p_end])
+                if HAN.search(m.group())
+            ]
+            if len(para_sentences) >= 2:
+                last = para_sentences[-1]
+                stripped = last.group().lstrip()
+                if WRAP_UP_START.match(stripped):
+                    start = p_start + last.start() + len(last.group()) - len(stripped)
+                    add("paragraph_wrap_up", start, start + len(stripped.rstrip()))
+
+        bold_run = []
+        offset = 0
+        for line in prose.splitlines(keepends=True):
+            if BOLD_LEAD_ITEM.match(line):
+                bold_run.append((offset, offset + len(line.rstrip("\r\n"))))
+            else:
+                if len(bold_run) >= 3:
+                    add("bold_lead_list", bold_run[0][0], bold_run[-1][1])
+                bold_run = []
+            offset += len(line)
+        if len(bold_run) >= 3:
+            add("bold_lead_list", bold_run[0][0], bold_run[-1][1])
     findings.sort(key=lambda f: (f["start"], f["category"]))
     return {
         "status": ("not_evaluated" if not han_count or genre != "prose"

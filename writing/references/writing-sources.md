@@ -14,6 +14,8 @@ shuorenhua: Copyright (c) 2026 MrGeDiao
 
 asd-ste100-skill: Copyright (c) 2026 Dustin Yuchen Teng
 
+deslop-zh (ninehills/public-skills): Copyright (c) 2026 Tao Yang
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
